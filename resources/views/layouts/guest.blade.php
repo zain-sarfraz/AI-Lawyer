@@ -7,7 +7,7 @@
     <title>{{ config('app.name', 'AI Lawyer') }} — Sign In</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         :root {
@@ -23,8 +23,8 @@
         }
     </style>
 </head>
-<body class="min-h-full antialiased" style="background-color: #F8F6F0;">
-    <div class="grid min-h-screen lg:grid-cols-2">
+<body class="min-h-full overflow-x-clip antialiased" style="background-color: #F8F6F0;">
+    <div class="grid min-h-screen min-w-0 lg:grid-cols-2">
         <!-- Left Branding Panel -->
         <aside class="relative hidden overflow-hidden p-12 text-slate-100 lg:flex lg:flex-col lg:justify-between" style="background-color: #0C0F17;">
             <div class="absolute -right-16 -top-16 h-72 w-72 rounded-full blur-3xl pointer-events-none" style="background: radial-gradient(circle, rgba(212,175,55,0.18) 0%, transparent 70%);"></div>
@@ -69,8 +69,8 @@
         </aside>
 
         <!-- Right Main Auth Area -->
-        <main class="flex items-center justify-center px-6 py-12" style="background-color: #F8F6F0;">
-            <div class="w-full max-w-md">
+        <main class="flex min-w-0 items-center justify-center overflow-x-clip px-4 py-10 sm:px-6 sm:py-12" style="background-color: #F8F6F0;">
+            <div class="w-full min-w-0 max-w-md">
                 <div class="mb-8 flex items-center justify-center gap-3 lg:hidden">
                     <div style="width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #F5DE9B, #D4AF37, #9E7824); display: flex; align-items: center; justify-content: center;">
                         <svg style="width: 20px; height: 20px; color: #17130A;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -81,7 +81,7 @@
                     <span style="font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: #0C0F17;">AI Lawyer</span>
                 </div>
 
-                <div style="background-color: #FFFFFF; border: 1px solid #EBE5DB; border-radius: 24px; padding: 36px; box-shadow: 0 16px 40px -10px rgba(12, 15, 23, 0.08); color: #0F172A;">
+                <div class="guest-auth-card" style="background-color: #FFFFFF; border: 1px solid #EBE5DB; border-radius: 24px; padding: 28px 22px; box-shadow: 0 16px 40px -10px rgba(12, 15, 23, 0.08); color: #0F172A;">
                     {{ $slot }}
                 </div>
             </div>

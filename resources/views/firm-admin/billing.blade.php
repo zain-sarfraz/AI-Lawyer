@@ -5,7 +5,7 @@
 @section('content')
 <x-legal.page-header title="Subscription & Billing" subtitle="Firm-level plan for this workspace. Lawyers share this subscription." />
 
-<div class="grid gap-4 lg:grid-cols-2">
+<div class="grid min-w-0 gap-4 lg:grid-cols-2">
     <x-legal.card>
         <h2 class="mb-3 font-semibold">Current plan</h2>
         <dl class="grid gap-3 text-sm">

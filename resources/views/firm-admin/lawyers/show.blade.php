@@ -17,11 +17,11 @@
     <a href="{{ route('firm.lawyers.index') }}" class="text-sm font-semibold text-teal-600 hover:text-teal-500">← Back to lawyers</a>
 </div>
 
-<section class="mb-5 flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-navy-900/40 lg:flex-row lg:items-center lg:justify-between">
+<section class="mb-5 flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-navy-900/40 lg:flex-row lg:items-center lg:justify-between">
     <div class="flex items-center gap-4">
         <span class="grid h-16 w-16 place-items-center rounded-2xl bg-teal-500/15 text-lg font-bold text-teal-700 dark:text-teal-300">{{ $initials }}</span>
         <div>
-            <h1 class="font-display text-2xl font-bold text-slate-900 dark:text-white">{{ $member->name }}</h1>
+            <h1 class="font-display text-[clamp(1.35rem,2.5vw,1.75rem)] font-bold text-slate-900 dark:text-white">{{ $member->name }}</h1>
             <p class="text-sm text-slate-500">{{ $member->getRoleNames()->first() ?: 'Lawyer' }} · {{ $firm->firm_name }}</p>
             <div class="mt-2"><x-legal.badge :tone="$status === 'active' ? 'success' : ($status === 'suspended' ? 'danger' : 'soft')">{{ $status }}</x-legal.badge></div>
         </div>
@@ -31,7 +31,7 @@
     </div>
 </section>
 
-<div class="mb-5 grid gap-4 lg:grid-cols-2">
+<div class="mb-5 grid min-w-0 gap-4 lg:grid-cols-2">
     <x-legal.card>
         <h2 class="mb-3 font-semibold">Profile</h2>
         <dl class="grid gap-3 text-sm sm:grid-cols-2">

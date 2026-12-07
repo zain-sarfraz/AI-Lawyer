@@ -331,7 +331,15 @@ class AvailabilityService
      */
     private function workingHourWindows(Lawyer $lawyer, Carbon $day, int $dayOfWeek, string $timezone): array
     {
+        // Ignore RestrictsToAssignedLawyer so firm-wide hours (lawyer_id null) still apply
+        // when a firm lawyer loads their own slots.
         $hours = WorkingHour::query()
+            ->withoutGlobalScopes()
+            ->when(
+                $lawyer->firm_id !== null,
+                fn ($q) => $q->where('firm_id', $lawyer->firm_id),
+                fn ($q) => $q->whereNull('firm_id'),
+            )
             ->where('day_of_week', $dayOfWeek)
             ->where('status', 'active')
             ->where(function ($q) use ($lawyer) {
@@ -395,6 +403,12 @@ class AvailabilityService
         }
 
         $breaks = ScheduleBreak::query()
+            ->withoutGlobalScopes()
+            ->when(
+                $lawyer->firm_id !== null,
+                fn ($q) => $q->where('firm_id', $lawyer->firm_id),
+                fn ($q) => $q->whereNull('firm_id'),
+            )
             ->where('day_of_week', $dayOfWeek)
             ->where(function ($q) use ($lawyer) {
                 $q->where('lawyer_id', $lawyer->id)->orWhereNull('lawyer_id');

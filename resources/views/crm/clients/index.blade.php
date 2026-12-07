@@ -72,7 +72,7 @@
 
     <x-legal.card>
         <div class="ui-table-wrap">
-            <table class="ui-table">
+            <table class="ui-table table-as-cards">
                 <thead>
                     <tr>
                         <th>Client no.</th>
@@ -98,19 +98,19 @@
                         $isActive = $card['status'] === 'active';
                     @endphp
                     <tr data-search="{{ $search }}">
-                        <td class="fw-semibold">{{ $card['client_number'] ?: '—' }}</td>
-                        <td>
+                        <td data-label="Client no." class="fw-semibold">{{ $card['client_number'] ?: '—' }}</td>
+                        <td data-label="Name">
                             <div class="fw-semibold">{{ $card['name'] }}</div>
                             <div class="small ui-muted">{{ $card['phone'] ?: '—' }}</div>
                         </td>
-                        <td>{{ $card['email'] ?: '—' }}</td>
-                        <td>{{ implode(', ', $card['services']) ?: '—' }}</td>
-                        <td>
+                        <td data-label="Email">{{ $card['email'] ?: '—' }}</td>
+                        <td data-label="Service">{{ implode(', ', $card['services']) ?: '—' }}</td>
+                        <td data-label="Appointments">
                             <button type="button" class="ui-btn ui-btn-ghost" style="padding:0.35rem 0.65rem" @click="$store.clientUi.openDetails(@js($card))">
                                 {{ $card['appointments_count'] }} appt{{ $card['appointments_count'] === 1 ? '' : 's' }}
                             </button>
                         </td>
-                        <td>
+                        <td data-label="Actions">
                             <div class="client-actions">
                                 <form method="POST" action="{{ route('clients.status', $client) }}">
                                     @csrf

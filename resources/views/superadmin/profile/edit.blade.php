@@ -7,11 +7,15 @@
     $authUser = auth()->user();
     $userName = $authUser?->name ?: 'Super Admin';
     $userEmail = $authUser?->email ?: 'admin@admin.com';
-    $userInitials = strtoupper(substr($userName, 0, 2));
+    $userInitials = collect(explode(' ', (string) $userName))
+        ->filter()
+        ->map(fn ($p) => mb_substr($p, 0, 1))
+        ->take(2)
+        ->implode('');
+    $userInitials = strtoupper($userInitials ?: 'SA');
 @endphp
 
 <style>
-    /* Scoped Profile Page Styles */
     .sa-profile-wrap {
         display: flex;
         flex-direction: column;
@@ -19,15 +23,21 @@
         width: 100%;
         max-width: 1400px;
         margin: 0 auto;
+        min-width: 0;
     }
 
-    /* Top Bar */
     .sa-profile-topbar {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
         gap: 20px;
         flex-wrap: wrap;
+    }
+
+    .sa-profile-top-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
     }
 
     .sa-profile-badge {
@@ -46,7 +56,7 @@
 
     .sa-profile-title {
         font-family: 'Fraunces', Georgia, serif;
-        font-size: 36px;
+        font-size: clamp(1.75rem, 2.5vw + 1rem, 2.25rem);
         font-weight: 700;
         color: #0F172A;
         margin: 0;
@@ -61,105 +71,166 @@
         font-weight: 400;
     }
 
-    /* 2 Column Profile Grid */
     .sa-profile-layout {
         display: grid;
-        grid-template-columns: 360px 1fr;
+        grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
         gap: 24px;
         align-items: start;
     }
 
-    /* Cards */
     .sa-card-panel {
         background: #FFFFFF;
         border: 1px solid #EBE5DB;
         border-radius: 18px;
         padding: 26px;
         box-shadow: 0 2px 10px rgba(0,0,0,0.015);
+        min-width: 0;
     }
 
-    /* Left Profile Summary */
-    .sa-profile-summary {
+    .sa-profile-hero {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .sa-profile-hero-top {
+        background: linear-gradient(145deg, #0B1A2B 0%, #15253A 100%);
+        padding: 28px 22px 34px;
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
-        padding-bottom: 22px;
-        border-bottom: 1px solid #F1ECE3;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sa-profile-hero-top::before,
+    .sa-profile-hero-top::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .sa-profile-hero-top::before {
+        width: 160px;
+        height: 160px;
+        top: -60px;
+        right: -40px;
+        background: radial-gradient(circle, rgba(212, 175, 55, 0.28) 0%, rgba(212, 175, 55, 0) 70%);
+    }
+
+    .sa-profile-hero-top::after {
+        width: 120px;
+        height: 120px;
+        bottom: -50px;
+        left: -30px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
     }
 
     .sa-avatar-lg {
-        width: 86px;
-        height: 86px;
-        border-radius: 50%;
-        background: #0C0F17;
-        color: #D4AF37;
-        font-family: 'Fraunces', serif;
-        font-size: 32px;
+        position: relative;
+        z-index: 1;
+        width: 88px;
+        height: 88px;
+        border-radius: 24px;
+        background: linear-gradient(145deg, #1A2B40 0%, #0B1A2B 100%);
+        color: #E3B341;
+        font-family: 'Playfair Display', 'Fraunces', Georgia, serif;
+        font-size: 30px;
         font-weight: 700;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 0 0 4px #F5DE9B, 0 8px 24px rgba(212, 175, 55, 0.3);
+        box-shadow: 0 0 0 3px rgba(227, 179, 65, 0.45), 0 12px 28px rgba(0, 0, 0, 0.28);
         margin-bottom: 16px;
     }
 
     .sa-summary-name {
-        font-size: 19px;
+        position: relative;
+        z-index: 1;
+        font-size: 20px;
         font-weight: 700;
-        color: #0F172A;
+        color: #FFFFFF;
         margin: 0;
     }
 
     .sa-summary-email {
+        position: relative;
+        z-index: 1;
         font-size: 13px;
-        color: #64748B;
-        margin-top: 3px;
+        color: rgba(255, 255, 255, 0.65);
+        margin-top: 4px;
     }
 
     .sa-role-pill {
+        position: relative;
+        z-index: 1;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        margin-top: 12px;
-        padding: 4px 12px;
+        margin-top: 14px;
+        padding: 6px 12px;
         border-radius: 999px;
-        background: #FFF8E8;
-        border: 1px solid #F5D998;
-        color: #9B6E16;
-        font-size: 11px;
+        background: #F4E6C3;
+        color: #7A5513;
+        font-size: 12px;
         font-weight: 700;
     }
 
     .sa-meta-list {
         display: flex;
         flex-direction: column;
-        gap: 12px;
-        padding-top: 20px;
+        gap: 10px;
+        padding: 18px;
     }
 
     .sa-meta-row {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 12.5px;
+        gap: 12px;
+        font-size: 13px;
+        padding: 12px 14px;
+        background: #FAF8F3;
+        border-radius: 14px;
     }
 
     .sa-meta-key {
-        color: #64748B;
+        color: #52606F;
         font-weight: 500;
     }
 
     .sa-meta-val {
-        color: #0F172A;
+        color: #0D1B2E;
         font-weight: 700;
+        text-align: right;
     }
 
-    /* Right Forms Stack */
+    .sa-meta-val.is-good { color: #0A5A4D; }
+    .sa-meta-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #DCF3EC;
+        color: #0A5A4D;
+        font-size: 12px;
+        font-weight: 700;
+    }
+    .sa-meta-status::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #14A06A;
+    }
+
     .sa-forms-stack {
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        gap: 20px;
+        min-width: 0;
     }
 
     .sa-form-header {
@@ -195,9 +266,9 @@
         font-size: 12.5px;
         color: #64748B;
         margin-top: 2px;
+        line-height: 1.4;
     }
 
-    /* Form Fields */
     .sa-form-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -208,6 +279,7 @@
         display: flex;
         flex-direction: column;
         gap: 6px;
+        min-width: 0;
     }
 
     .sa-field-label {
@@ -228,6 +300,7 @@
         outline: none;
         transition: all 0.2s ease;
         box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        font-family: inherit;
     }
 
     .sa-field-input:focus {
@@ -241,7 +314,6 @@
         font-weight: 400;
     }
 
-    /* Buttons */
     .sa-btn-gold {
         display: inline-flex;
         align-items: center;
@@ -257,6 +329,7 @@
         cursor: pointer;
         box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
         transition: all 0.2s ease;
+        font-family: inherit;
     }
 
     .sa-btn-gold:hover {
@@ -271,7 +344,7 @@
         gap: 8px;
         padding: 11px 24px;
         border-radius: 12px;
-        background: #0C0F17;
+        background: #0B1A2B;
         color: #FFFFFF;
         font-size: 13.5px;
         font-weight: 700;
@@ -279,46 +352,162 @@
         cursor: pointer;
         box-shadow: 0 4px 14px rgba(12, 15, 23, 0.25);
         transition: all 0.2s ease;
+        font-family: inherit;
     }
 
     .sa-btn-dark:hover {
-        background: #1E293B;
+        background: #15253A;
         transform: translateY(-2px);
         box-shadow: 0 6px 20px rgba(12, 15, 23, 0.35);
     }
 
-    /* Responsive */
-    @media (max-width: 1024px) {
-        .sa-profile-layout {
-            grid-template-columns: 1fr;
+    .sa-flash {
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+    .sa-flash.is-ok {
+        background: #DCF3EC;
+        color: #0A5A4D;
+        border: 1px solid #B7E4D2;
+    }
+    .sa-flash.is-err {
+        background: #FDF0F0;
+        color: #B3262B;
+        border: 1px solid #F1C4C6;
+    }
+
+    @media (max-width: 1023px) {
+        .sa-profile-wrap {
+            gap: 16px;
+            padding: 20px 16px 32px;
+            max-width: 100%;
         }
+
+        .sa-profile-top-actions {
+            display: none !important;
+        }
+
+        .sa-profile-topbar {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+        }
+
+        .sa-profile-badge {
+            height: 32px;
+            padding: 0 12px;
+            background: #FBF0D3;
+            border: 1px solid #ECD48B;
+            color: #7A5513;
+            font-size: 13px;
+            width: max-content;
+            margin-bottom: 12px;
+        }
+
+        .sa-profile-title {
+            font-family: 'Playfair Display', 'Fraunces', Georgia, serif;
+            font-size: 30px;
+            color: #0D1B2E;
+        }
+
+        .sa-profile-subtitle {
+            color: #52606F;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .sa-profile-layout {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 16px;
+        }
+
+        .sa-card-panel {
+            border-radius: 20px;
+            border-color: #E6E1D6;
+            padding: 18px;
+            box-shadow: none;
+        }
+
+        .sa-profile-hero {
+            padding: 0;
+            border-radius: 20px;
+        }
+
+        .sa-profile-hero-top {
+            padding: 24px 18px 28px;
+        }
+
+        .sa-avatar-lg {
+            width: 80px;
+            height: 80px;
+            border-radius: 22px;
+            font-size: 28px;
+        }
+
+        .sa-summary-name { font-size: 19px; }
+
+        .sa-meta-list {
+            padding: 14px;
+            gap: 8px;
+        }
+
+        .sa-form-header {
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+        }
+
+        .sa-form-header-title { font-size: 17px; }
+
         .sa-form-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+        }
+
+        .sa-field-input {
+            height: 48px;
+            padding: 0 14px;
+            border-radius: 12px;
+            background: #FAF8F3;
+            border: 1px solid #D9D4C8;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .sa-btn-gold,
+        .sa-btn-dark {
+            width: 100%;
+            height: 50px;
+            border-radius: 14px;
+            font-size: 15px;
+        }
+
+        .sa-btn-gold:hover,
+        .sa-btn-dark:hover {
+            transform: none;
         }
     }
 </style>
 
 <div class="sa-profile-wrap">
 
-    <!-- Top Bar -->
     <div class="sa-profile-topbar">
         <div>
-            <!-- Badge -->
             <div class="sa-profile-badge">
                 <svg style="width: 14px; height: 14px; color: #D4AF37;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                     <circle cx="12" cy="7" r="4"/>
                 </svg>
-                <span>Account Preferences</span>
+                <span>Account preferences</span>
             </div>
 
-            <h1 class="sa-profile-title">Profile Settings</h1>
+            <h1 class="sa-profile-title">Profile</h1>
             <div class="sa-profile-subtitle">Manage your administrator credentials and platform preferences.</div>
         </div>
 
-        <!-- Top Right Actions -->
-        <div style="display: flex; align-items: center; gap: 14px;">
-            <!-- Notification Bell -->
+        <div class="sa-profile-top-actions">
             <button type="button" class="sa-notif-btn" aria-label="Notifications">
                 <svg style="width: 19px; height: 19px; color: #475569;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -327,22 +516,19 @@
                 <span class="sa-notif-dot"></span>
             </button>
 
-            <!-- User Menu -->
             @include('superadmin.partials.user-header-menu')
         </div>
     </div>
 
-    <!-- Main Layout Grid -->
     <div class="sa-profile-layout">
-        
-        <!-- Left: Administrator Summary Card -->
-        <div class="sa-card-panel">
-            <div class="sa-profile-summary">
+
+        <div class="sa-card-panel sa-profile-hero">
+            <div class="sa-profile-hero-top">
                 <div class="sa-avatar-lg">{{ $userInitials }}</div>
                 <h2 class="sa-summary-name">{{ $userName }}</h2>
                 <div class="sa-summary-email">{{ $userEmail }}</div>
                 <div class="sa-role-pill">
-                    <svg style="width: 12px; height: 12px; color: #D4AF37;" viewBox="0 0 24 24" fill="currentColor">
+                    <svg style="width: 12px; height: 12px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5m14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
                     </svg>
                     <span>Platform Superadmin</span>
@@ -351,31 +537,26 @@
 
             <div class="sa-meta-list">
                 <div class="sa-meta-row">
-                    <span class="sa-meta-key">Access Level</span>
-                    <span class="sa-meta-val" style="color: #059669;">Full Control</span>
+                    <span class="sa-meta-key">Access level</span>
+                    <span class="sa-meta-val is-good">Full control</span>
                 </div>
                 <div class="sa-meta-row">
-                    <span class="sa-meta-key">Account Status</span>
-                    <span class="sa-meta-val" style="display: inline-flex; align-items: center; gap: 5px; color: #065F46; background: #ECFDF5; padding: 2px 8px; border-radius: 999px; font-size: 11px;">
-                        <span style="width: 6px; height: 6px; border-radius: 50%; background: #10B981;"></span>
-                        Active
-                    </span>
+                    <span class="sa-meta-key">Account status</span>
+                    <span class="sa-meta-status">Active</span>
                 </div>
                 <div class="sa-meta-row">
-                    <span class="sa-meta-key">Workspace Scope</span>
-                    <span class="sa-meta-val">Global (All Firms)</span>
+                    <span class="sa-meta-key">Workspace scope</span>
+                    <span class="sa-meta-val">Global (all firms)</span>
                 </div>
                 <div class="sa-meta-row">
-                    <span class="sa-meta-key">Jurisdiction Focus</span>
-                    <span class="sa-meta-val">Multi-Jurisdiction</span>
+                    <span class="sa-meta-key">Jurisdiction</span>
+                    <span class="sa-meta-val">Multi-jurisdiction</span>
                 </div>
             </div>
         </div>
 
-        <!-- Right: Forms Stack -->
         <div class="sa-forms-stack">
-            
-            <!-- Personal Information Form -->
+
             <div class="sa-card-panel">
                 <div class="sa-form-header">
                     <div class="sa-form-header-icon">
@@ -385,10 +566,18 @@
                         </svg>
                     </div>
                     <div>
-                        <h2 class="sa-form-header-title">Personal Details</h2>
+                        <h2 class="sa-form-header-title">Personal details</h2>
                         <div class="sa-form-header-desc">Update your official name and platform login email.</div>
                     </div>
                 </div>
+
+                @if (session('status') === 'profile-updated')
+                    <div class="sa-flash is-ok">Profile details saved successfully.</div>
+                @endif
+
+                @if ($errors->any() && ! $errors->has('current_password') && ! $errors->has('password'))
+                    <div class="sa-flash is-err">{{ $errors->first() }}</div>
+                @endif
 
                 <form method="POST" action="{{ route('superadmin.profile.update') }}">
                     @csrf
@@ -396,7 +585,7 @@
 
                     <div class="sa-form-grid">
                         <div class="sa-field-group">
-                            <label class="sa-field-label" for="profile_name">Full Name *</label>
+                            <label class="sa-field-label" for="profile_name">Full name *</label>
                             <input
                                 id="profile_name"
                                 type="text"
@@ -409,7 +598,7 @@
                         </div>
 
                         <div class="sa-field-group">
-                            <label class="sa-field-label" for="profile_email">Email Address *</label>
+                            <label class="sa-field-label" for="profile_email">Email address *</label>
                             <input
                                 id="profile_email"
                                 type="email"
@@ -427,13 +616,12 @@
                             <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="20 6 9 17 4 12"/>
                             </svg>
-                            <span>Save Changes</span>
+                            <span>Save changes</span>
                         </button>
                     </div>
                 </form>
             </div>
 
-            <!-- Password & Security Form -->
             <div class="sa-card-panel">
                 <div class="sa-form-header">
                     <div class="sa-form-header-icon" style="background: #F1F5F9; border-color: #CBD5E1; color: #475569;">
@@ -443,10 +631,18 @@
                         </svg>
                     </div>
                     <div>
-                        <h2 class="sa-form-header-title">Change Password</h2>
-                        <div class="sa-form-header-desc">Ensure your account is protected with a secure password.</div>
+                        <h2 class="sa-form-header-title">Change password</h2>
+                        <div class="sa-form-header-desc">Keep your account protected with a strong password.</div>
                     </div>
                 </div>
+
+                @if (session('status') === 'password-updated')
+                    <div class="sa-flash is-ok">Password updated successfully.</div>
+                @endif
+
+                @if ($errors->has('current_password') || $errors->has('password') || $errors->has('password_confirmation'))
+                    <div class="sa-flash is-err">{{ $errors->first('current_password') ?: ($errors->first('password') ?: $errors->first('password_confirmation')) }}</div>
+                @endif
 
                 <form method="POST" action="{{ route('superadmin.profile.password') }}">
                     @csrf
@@ -454,7 +650,7 @@
 
                     <div style="display: flex; flex-direction: column; gap: 16px;">
                         <div class="sa-field-group">
-                            <label class="sa-field-label" for="current_password">Current Password *</label>
+                            <label class="sa-field-label" for="current_password">Current password *</label>
                             <input
                                 id="current_password"
                                 type="password"
@@ -468,7 +664,7 @@
 
                         <div class="sa-form-grid">
                             <div class="sa-field-group">
-                                <label class="sa-field-label" for="password">New Password *</label>
+                                <label class="sa-field-label" for="password">New password *</label>
                                 <input
                                     id="password"
                                     type="password"
@@ -481,7 +677,7 @@
                             </div>
 
                             <div class="sa-field-group">
-                                <label class="sa-field-label" for="password_confirmation">Confirm Password *</label>
+                                <label class="sa-field-label" for="password_confirmation">Confirm password *</label>
                                 <input
                                     id="password_confirmation"
                                     type="password"
@@ -501,7 +697,7 @@
                                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                                 <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                             </svg>
-                            <span>Update Password</span>
+                            <span>Update password</span>
                         </button>
                     </div>
                 </form>

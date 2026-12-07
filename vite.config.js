@@ -10,4 +10,13 @@ export default defineConfig({
         }),
         tailwindcss(),
     ],
+    server: {
+        watch: {
+            ignored: [
+                '**/storage/framework/views/**',
+                '**/storage/framework/cache/**',
+                '**/storage/logs/**',
+            ],
+        },
+    },
 });

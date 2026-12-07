@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Superadmin;
 use App\Domain\Platform\PlatformFirmService;
 use App\Http\Controllers\Controller;
 use App\Models\Firm;
+use App\Models\LegalCase;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ class FirmController extends Controller
                 'owner',
                 'users' => fn ($q) => $q->withoutGlobalScopes()->select(['id', 'firm_id', 'name', 'account_type', 'role']),
             ])
-            ->withCount('users');
+            ->withCount(['users', 'legalCases']);
 
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {
@@ -45,6 +46,7 @@ class FirmController extends Controller
         $totalFirms = Firm::query()->count();
         $activeFirms = Firm::query()->where('status', 'active')->count();
         $inactiveFirms = Firm::query()->where('status', '!=', 'active')->count();
+        $totalCases = LegalCase::query()->withoutGlobalScopes()->count();
 
         $recentFirms = Firm::query()->latest('id')->limit(5)->get();
 
@@ -53,6 +55,7 @@ class FirmController extends Controller
             'totalFirms',
             'activeFirms',
             'inactiveFirms',
+            'totalCases',
             'recentFirms'
         ));
     }

@@ -9,40 +9,55 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-    --font-display: "Fraunces", "Plus Jakarta Sans", ui-serif, Georgia, serif;
+    --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    --font-display: "Playfair Display", "Fraunces", "Plus Jakarta Sans", ui-serif, Georgia, serif;
 
     --color-navy-950: #06101a;
-    --color-navy-900: #0a1628;
-    --color-navy-800: #12263d;
-    --color-ink: #0a1628;
-    --color-teal-400: #3dbdb3;
-    --color-teal-500: #128a82;
-    --color-teal-600: #0d6e68;
+    --color-navy-900: #0b1a2b;
+    --color-navy-800: #1b2c40;
+    --color-ink: #0d1b2e;
+    --color-teal-400: #3fc2b1;
+    --color-teal-500: #17a392;
+    --color-teal-600: #0e7c6e;
     --color-gold-400: #d4b56a;
     --color-gold-500: #c4a35a;
-    --color-emerald-600: #0d6e68;
+    --color-emerald-600: #0e7c6e;
 }
 
 @layer base {
     :root {
-        --canvas: #e9eef4;
+        /* Content / workspace theme (single source of truth) */
+        --canvas: #f6f3ec;
         --surface: #ffffff;
-        --ink: #0a1628;
-        --muted: #5a6a7d;
-        --line: #d5dee8;
+        --ink: #0d1b2e;
+        --muted: #52606f;
+        --line: #e6e1d6;
+        --input-bg: #faf8f3;
+        --input-border: #d9d4c8;
         --gold: #c4a35a;
-        --accent: #128a82;
-        --accent-strong: #0d6e68;
-        --sidebar: #0a1628;
+        --accent: #17a392;
+        --accent-strong: #0e7c6e;
+        --accent-link: #0b6b5f;
+        --sidebar: #0b1a2b;
+        --sidebar-border: #1b2c40;
         --danger: #c23b4a;
-        --success: #0d6e68;
+        --success: #0a5a4d;
         --brass: #c4a35a;
-        --kpi-mint: #edf7f6;
-        --kpi-blue: #eef3f8;
-        --kpi-violet: #eef1f6;
-        --kpi-amber: #f8f4eb;
+        --radius-card: 1.125rem; /* 18px */
+        --radius-control: 0.75rem; /* 12px */
+        --page-pad: 2.25rem; /* 36px desktop */
+        --kpi-mint: #dff1ed;
+        --kpi-mint-fg: #0b6b5f;
+        --kpi-blue: #dde8f5;
+        --kpi-blue-fg: #24507d;
+        --kpi-violet: #ece5f6;
+        --kpi-violet-fg: #5b3d8c;
+        --kpi-amber: #f6ead2;
+        --kpi-amber-fg: #7a5513;
         --kpi-rose: #f8eef0;
+        --status-active-bg: #dcf3ec;
+        --status-active-fg: #0a5a4d;
+        --touch-min: 2.75rem; /* 44px */
     }
 
     .dark {
@@ -65,20 +80,45 @@
 
     html {
         scroll-behavior: smooth;
+        overflow-x: clip;
+        max-width: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
     }
 
     body {
-        background:
-            radial-gradient(ellipse 80% 50% at 100% -10%, rgb(18 138 130 / 0.09), transparent 50%),
-            radial-gradient(ellipse 60% 40% at 0% 100%, rgb(196 163 90 / 0.07), transparent 45%),
-            var(--canvas);
+        background: var(--canvas);
         color: var(--ink);
         font-family: var(--font-sans);
         overflow-x: clip;
+        max-width: 100%;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body.drawer-open {
+        overflow: hidden;
+        touch-action: none;
     }
 
     [x-cloak] {
         display: none !important;
+    }
+
+    img, svg, video, canvas {
+        max-width: 100%;
+        height: auto;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
     }
 }
 
@@ -118,7 +158,7 @@
     .ui-card {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 1.25rem;
+        border-radius: var(--radius-card);
         box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px rgb(15 23 42 / 0.03);
         min-width: 0;
         max-width: 100%;
@@ -138,12 +178,13 @@
     .form-select {
         display: block;
         width: 100%;
-        border: 1px solid var(--line);
-        background: var(--surface);
+        min-height: 3rem; /* 48px */
+        border: 1px solid var(--input-border, var(--line));
+        background: var(--input-bg, var(--surface));
         color: var(--ink);
-        border-radius: 0.85rem;
-        padding: 0.65rem 0.8rem;
-        font-size: 0.9375rem;
+        border-radius: var(--radius-control, 0.75rem);
+        padding: 0.65rem 0.85rem;
+        font-size: 1rem; /* prevent iOS zoom */
         line-height: 1.4;
         box-shadow: none;
     }
@@ -773,6 +814,11 @@
         flex-shrink: 0;
     }
 
+    .firm-lawyer-avatar.is-admin {
+        background: rgb(245 158 11 / 0.16);
+        color: #b45309;
+    }
+
     .firm-lawyer-name {
         font-weight: 700;
         color: var(--ink);
@@ -784,6 +830,32 @@
     .firm-lawyer-email {
         color: var(--muted);
         font-size: 0.82rem;
+    }
+
+    .firm-role-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+        white-space: nowrap;
+        border: 1px solid transparent;
+    }
+
+    .firm-role-pill.is-admin {
+        background: #fef3c7;
+        color: #92400e;
+        border-color: #fde68a;
+    }
+
+    .firm-role-pill.is-lawyer {
+        background: #ccfbf1;
+        color: #0f766e;
+        border-color: #99f6e4;
     }
 
     .firm-lawyer-phone {
@@ -5319,3 +5391,267 @@
 }
 
 
+
+/* ==========================================================================
+   Global mobile-responsive shell (all layouts / pages)
+   ========================================================================== */
+:root {
+    --page-pad: 2.25rem;
+}
+
+@media (max-width: 1023px) {
+    :root { --page-pad: 1.25rem; }
+}
+
+@media (max-width: 767px) {
+    :root { --page-pad: 1rem; }
+}
+
+.page-shell,
+.workspace-main,
+.sa-main-content,
+.sa-dash-container {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.workspace-main {
+    padding-left: max(var(--page-pad), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--page-pad), env(safe-area-inset-right, 0px));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Prevent grid / flex children from forcing horizontal scroll */
+.min-w-0-force,
+.ui-card,
+.sa-metric-card,
+.sa-card-panel,
+table {
+    min-width: 0;
+}
+
+.ui-table-wrap,
+.table-responsive {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile card-table pattern */
+@media (max-width: 767px) {
+    .table-as-cards thead {
+        display: none;
+    }
+    .table-as-cards,
+    .table-as-cards tbody,
+    .table-as-cards tr,
+    .table-as-cards td {
+        display: block;
+        width: 100%;
+    }
+    .table-as-cards tr {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        padding: 0.85rem 1rem;
+        margin-bottom: 0.75rem;
+    }
+    .table-as-cards td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.75rem;
+        border-bottom: 1px solid var(--line);
+        padding: 0.55rem 0;
+    }
+    .table-as-cards td:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+    .table-as-cards td::before {
+        content: attr(data-label);
+        flex: 0 0 42%;
+        max-width: 42%;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+    .table-as-cards td > * {
+        text-align: right;
+        margin-left: auto;
+        min-width: 0;
+        max-width: 58%;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Touch targets */
+@media (max-width: 1023px) {
+    .ui-btn,
+    .ui-btn-primary,
+    .ui-btn-ghost,
+    .ui-btn-brass,
+    button.inline-flex,
+    a.inline-flex {
+        min-height: var(--touch-min);
+    }
+}
+
+/* Page header fluid type */
+.font-display.text-3xl,
+.page-h1,
+h1.font-display {
+    font-size: clamp(1.75rem, 2.5vw + 1rem, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+/* Filter bars wrap cleanly */
+.ui-toolbar,
+.legal-filters,
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: stretch;
+}
+.ui-toolbar > *,
+.legal-filters > *,
+.filter-bar > * {
+    min-width: 0;
+}
+@media (max-width: 767px) {
+    .ui-toolbar .ui-field,
+    .ui-toolbar input,
+    .ui-toolbar select,
+    .filter-bar .ui-field,
+    .filter-bar input,
+    .filter-bar select,
+    .legal-filters .ui-field {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+}
+
+/* Modals: bottom-sheet feel on small screens */
+@media (max-width: 639px) {
+    .ui-modal-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: min(92dvh, 100%) !important;
+        margin: auto 0 0 !important;
+        border-radius: 1.25rem 1.25rem 0 0 !important;
+    }
+}
+
+/* Status active pill token */
+.badge-active,
+.status-active,
+.ui-badge-active {
+    background: var(--status-active-bg) !important;
+    color: var(--status-active-fg) !important;
+}
+
+/* Guest auth — single column, no horizontal bleed */
+.guest-auth-card {
+    max-width: 100%;
+}
+.guest-auth-card input,
+.guest-auth-card select,
+.guest-auth-card textarea,
+.guest-auth-card .ui-field {
+    font-size: 1rem;
+    max-width: 100%;
+}
+@media (min-width: 640px) {
+    .guest-auth-card {
+        padding: 36px !important;
+    }
+}
+
+/* Workspace main (firm / lawyer app layout) */
+.workspace-main.app-main {
+    background: var(--canvas);
+}
+
+/* Superadmin list pages — shared mobile polish */
+.sa-firms-container,
+.sa-lawyers-container,
+.sa-appts-container,
+.sa-profile-wrap,
+.sa-firm-show {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.sa-firms-title,
+.sa-lawyers-title,
+.sa-appts-title,
+.sa-profile-title {
+    font-size: clamp(1.75rem, 2.5vw + 1rem, 2.25rem);
+}
+
+.sa-filter-controls,
+.sa-firms-panel-header {
+    flex-wrap: wrap;
+}
+
+.sa-filter-controls form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.sa-firm-meta-row {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+}
+
+.sa-firms-table td,
+.sa-lawyers-table td,
+.sa-appts-table td {
+    overflow-wrap: anywhere;
+}
+
+.firm-lawyer-email,
+.ui-table td {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+    .sa-search-input,
+    .sa-select-pill,
+    .sa-date-input,
+    .sa-field-input {
+        font-size: 16px;
+        min-height: 44px;
+    }
+    .sa-search-wrap {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+    .sa-filter-controls {
+        width: 100%;
+        align-items: stretch;
+    }
+    .sa-filter-bar > .sa-search-wrap,
+    .sa-filter-bar > .sa-select-pill,
+    .sa-filter-bar > .sa-date-group,
+    .sa-filter-bar > .sa-apply-btn {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+    .sa-firms-panel-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .table-as-cards .sa-action-btn-group {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+}

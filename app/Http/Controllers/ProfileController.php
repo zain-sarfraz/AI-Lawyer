@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Lawyers\LawyerService;
 use App\Http\Requests\ProfileUpdateRequest;
 use App\Models\Jurisdiction;
 use App\Models\Lawyer;
@@ -15,6 +16,8 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
+    public function __construct(private readonly LawyerService $lawyers) {}
+
     /**
      * Display the user's profile form.
      */
@@ -25,6 +28,16 @@ class ProfileController extends Controller
             ->with(['jurisdictions', 'firm'])
             ->where('user_id', $user->id)
             ->first();
+
+        // Firm admins / individual accounts need a lawyer row for country + case jurisdictions.
+        if ($lawyer === null && ($user->isIndividual() || $user->isFirmAdmin())) {
+            $title = $user->isFirmAdmin() ? 'Firm Admin' : 'Lawyer';
+            $this->lawyers->provisionForActivatedUser($user, $user->firm_id ? (int) $user->firm_id : null, $title);
+            $lawyer = Lawyer::withoutGlobalScopes()
+                ->with(['jurisdictions', 'firm'])
+                ->where('user_id', $user->id)
+                ->first();
+        }
 
         // Only individual lawyers and firm admins may change their own country code / jurisdictions;
         // firm-managed lawyers view theirs read-only and must have their Firm Admin change them.

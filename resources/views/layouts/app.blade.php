@@ -7,13 +7,18 @@
     <title>{{ config('app.name', 'AI Lawyer') }} — @yield('title', 'Workspace')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-full antialiased" x-data="shell()" @keydown.escape.window="mobileOpen = false">
+<body
+    class="min-h-full antialiased bg-(--canvas) text-(--ink)"
+    x-data="shell()"
+    :class="{ 'drawer-open': mobileOpen }"
+    @keydown.escape.window="mobileOpen = false"
+>
 @php
     $user = auth()->user();
     $allows = function (?string $permission) use ($user): bool {
@@ -38,17 +43,7 @@
         ? [
             ['group' => 'Firm Management', 'items' => [
                 ['route' => 'firm.dashboard', 'match' => 'firm.dashboard', 'label' => 'Dashboard', 'icon' => 'grid', 'permission' => null],
-                ['route' => 'firm.lawyers.index', 'match' => 'firm.lawyers.*', 'label' => 'Lawyers', 'icon' => 'users', 'permission' => 'invitations.manage|users.manage'],
-                ['route' => 'clients.index', 'match' => 'clients.*', 'label' => 'Clients', 'icon' => 'briefcase', 'permission' => 'clients.view'],
-                ['route' => 'cases.index', 'match' => 'cases.*', 'label' => 'Cases', 'icon' => 'scales', 'permission' => 'cases.view'],
-                ['route' => 'appointments.index', 'match' => 'appointments.*', 'label' => 'Appointments', 'icon' => 'calendar-check', 'permission' => 'appointments.view'],
-                ['route' => 'calls.index', 'match' => 'calls.*', 'label' => 'Calls History', 'icon' => 'phone', 'permission' => 'calls.view'],
-                ['route' => 'ai.show', 'match' => 'ai.*', 'label' => 'AI Receptionist', 'icon' => 'mic', 'permission' => 'ai.settings.manage'],
-                ['route' => 'reports.index', 'match' => 'reports.*', 'label' => 'Reports', 'icon' => 'chart', 'permission' => 'reports.view'],
-            ]],
-            ['group' => 'Settings', 'items' => [
-                ['route' => 'firm.billing', 'match' => 'firm.billing', 'label' => 'Subscription & Billing', 'icon' => 'journal', 'permission' => 'billing.view'],
-                ['route' => 'settings.edit', 'match' => 'settings.*', 'label' => 'Firm Settings', 'icon' => 'gear', 'permission' => 'firm.settings.manage'],
+                ['route' => 'firm.lawyers.index', 'match' => 'firm.lawyers.*', 'label' => 'Lawyers', 'icon' => 'users', 'permission' => null],
                 ['route' => 'profile.edit', 'match' => 'profile.*', 'label' => 'My Profile', 'icon' => 'shield', 'permission' => null],
             ]],
         ]
@@ -95,6 +90,7 @@
     <aside
         class="fixed inset-y-0 left-0 z-40 flex flex-col border-r border-white/5 bg-navy-900 text-slate-200 transition-all duration-200 lg:sticky lg:top-0 lg:h-screen"
         :class="[collapsed ? 'w-[4.75rem]' : 'w-64', mobileOpen ? 'translate-x-0' : '-translate-x-full max-lg:invisible lg:visible lg:translate-x-0']"
+        @click.capture="if ($event.target.closest('a[href]')) mobileOpen = false"
     >
         <div class="relative flex items-center gap-3 px-4 py-5">
             <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 text-sm font-extrabold text-white shadow-[0_0_0_3px_rgba(18,138,130,0.28)]">AL</div>
@@ -123,8 +119,10 @@
 
         <div class="sidebar-scroll flex-1 overflow-y-auto px-3 pb-5">
             @foreach($nav as $section)
-                <div x-show="!collapsed" x-cloak class="mb-2 mt-4 px-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">{{ $section['group'] }}</div>
-                <nav class="space-y-1">
+                @unless($isFirmAdminNav)
+                    <div x-show="!collapsed" x-cloak class="mb-2 mt-4 px-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">{{ $section['group'] }}</div>
+                @endunless
+                <nav class="space-y-1 {{ $isFirmAdminNav && $loop->first ? 'mt-4' : ($isFirmAdminNav ? 'mt-1' : '') }}">
                     @foreach($section['items'] as $item)
                         @php $active = request()->routeIs($item['match']); @endphp
                         <a href="{{ route($item['route']) }}"
@@ -162,14 +160,14 @@
         </div>
     </aside>
 
-    <div class="flex min-w-0 flex-1 flex-col">
+    <div class="flex min-w-0 flex-1 flex-col overflow-x-clip">
         <!-- Top Sticky Header Bar with Bell Notification & Sound -->
         <header class="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-white/5 bg-navy-900/90 px-4 sm:px-6 backdrop-blur-md">
             <!-- Left: Mobile toggle & Firm indicator -->
             <div class="flex items-center gap-3">
                 <button
                     type="button"
-                    class="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 shadow-sm transition hover:bg-white/10 hover:text-white lg:hidden"
+                    class="grid h-11 w-11 min-h-[44px] min-w-[44px] place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 shadow-sm transition hover:bg-white/10 hover:text-white lg:hidden"
                     @click="mobileOpen = true"
                     aria-label="Open menu"
                 >
@@ -181,8 +179,12 @@
                         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75"></span>
                         <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-teal-500"></span>
                     </span>
-                    <span class="hidden sm:inline text-xs font-bold uppercase tracking-wider text-teal-400">
-                        {{ $isIndividual ? $user->name : ($user->firm?->firm_name ?? 'Firm Desk') }}
+                    @php $deskLabel = $isIndividual ? $user->name : ($user->firm?->firm_name ?? 'Firm Desk'); @endphp
+                    <span class="inline max-w-[9.5rem] truncate text-xs font-bold uppercase tracking-wider text-teal-400 sm:hidden" title="{{ $deskLabel }}">
+                        {{ $deskLabel }}
+                    </span>
+                    <span class="hidden text-xs font-bold uppercase tracking-wider text-teal-400 sm:inline">
+                        {{ $deskLabel }}
                     </span>
                     <span class="hidden md:inline rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-slate-400">
                         {{ $roleLabel }}
@@ -202,12 +204,14 @@
                     <span x-show="!dark"><x-ui.icon name="moon" class="h-4 w-4 text-slate-300" /></span>
                 </button>
 
-                <!-- Notification Bell Component with Blinking & Sound -->
-                <x-navbar-appointment-notifications />
+                @unless($isFirmAdminNav)
+                    <!-- Notification Bell Component with Blinking & Sound -->
+                    <x-navbar-appointment-notifications />
+                @endunless
             </div>
         </header>
 
-        <main class="app-main mx-auto w-full max-w-7xl min-w-0 flex-1 px-4 py-6 sm:px-6">
+        <main class="workspace-main app-main mx-auto w-full max-w-7xl min-w-0 flex-1 overflow-x-clip pt-4 pb-6 md:pt-5 md:pb-8 lg:pt-9">
             @if(session('success'))
                 <x-ui.alert class="mb-4">{{ session('success') }}</x-ui.alert>
             @endif

@@ -15,21 +15,15 @@
     <div>
         <p class="text-xs font-semibold uppercase tracking-[0.16em] text-teal-600 dark:text-teal-300">Firm administration</p>
         <h1 class="font-display mt-1 text-[clamp(1.7rem,3vw,2.25rem)] font-bold tracking-tight text-slate-900 dark:text-white">{{ $greeting }}</h1>
-        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Managing <strong class="text-slate-800 dark:text-slate-100">{{ $firm->firm_name }}</strong>
-            · {{ ucfirst((string) ($firm->plan ?: 'custom')) }} plan
-            · {{ $firm->email ?: 'No firm email set' }}
-        </p>
     </div>
-    <div class="flex flex-wrap items-center gap-2">
-        <a href="{{ route('settings.edit') }}" class="ui-btn ui-btn-secondary">Firm profile</a>
+    <!-- <div class="flex flex-wrap items-center gap-2">
         @if ($canAddLawyer)
             <button type="button" class="ui-btn ui-btn-primary" @click="$dispatch('open-modal', 'add-lawyer')">
                 <x-ui.icon name="user-plus" class="h-4 w-4" />
                 Add Lawyer
             </button>
         @endif
-    </div>
+    </div> -->
 </section>
 
 <div class="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -50,25 +44,24 @@
 <form method="GET" action="{{ route('firm.dashboard') }}" class="mb-4 grid gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-navy-900/40 sm:grid-cols-4">
     <div class="sm:col-span-2">
         <label class="sr-only" for="q">Search</label>
-        <input id="q" name="q" value="{{ $filters['q'] }}" type="search" placeholder="Search by name, email, or phone" class="ui-field w-full">
+        <input id="q" name="q" value="{{ $filters['q'] }}" type="search" placeholder="Search by name, email, or phone" class="ui-field w-full" onchange="this.form.submit()">
     </div>
     <div>
         <label class="sr-only" for="status">Status</label>
-        <select id="status" name="status" class="ui-field w-full">
+        <select id="status" name="status" class="ui-field w-full" onchange="this.form.submit()">
             <option value="">All statuses</option>
             <option value="active" @selected($filters['status'] === 'active')>Active</option>
             <option value="inactive" @selected($filters['status'] === 'inactive')>Inactive</option>
             <option value="suspended" @selected($filters['status'] === 'suspended')>Suspended</option>
         </select>
     </div>
-    <div class="flex gap-2">
-        <select name="sort" class="ui-field w-full">
+    <div>
+        <select name="sort" class="ui-field w-full" onchange="this.form.submit()">
             <option value="newest" @selected($filters['sort'] === 'newest')>Newest</option>
             <option value="oldest" @selected($filters['sort'] === 'oldest')>Oldest</option>
             <option value="name" @selected($filters['sort'] === 'name')>Name</option>
             <option value="email" @selected($filters['sort'] === 'email')>Email</option>
         </select>
-        <button type="submit" class="ui-btn ui-btn-secondary shrink-0">Filter</button>
     </div>
 </form>
 
@@ -83,10 +76,11 @@
         </div>
     @else
         <div class="ui-table-wrap overflow-x-auto">
-            <table class="ui-table firm-lawyers-table w-full min-w-[860px] text-left text-sm">
+            <table class="ui-table firm-lawyers-table table-as-cards w-full min-w-[860px] text-left text-sm">
                 <thead>
                     <tr>
-                        <th>Lawyer</th>
+                        <th>Member</th>
+                        <th>Role</th>
                         <th>Email</th>
                         <th>Phone</th>
                         <th>Status</th>
@@ -100,28 +94,39 @@
                             $status = $member->status?->value ?? 'inactive';
                             $phone = $member->lawyer?->phone;
                             $initials = strtoupper(collect(explode(' ', $member->name ?: 'U'))->map(fn ($p) => mb_substr($p, 0, 1))->take(2)->implode(''));
+                            $isFirmAdmin = $member->isFirmAdmin();
+                            $roleLabel = $isFirmAdmin ? 'Firm Admin' : 'Lawyer';
                         @endphp
                         <tr>
-                            <td>
+                            <td data-label="Member">
                                 <div class="firm-lawyer-identity">
-                                    <span class="firm-lawyer-avatar">{{ $initials }}</span>
+                                    <span class="firm-lawyer-avatar {{ $isFirmAdmin ? 'is-admin' : '' }}">{{ $initials }}</span>
                                     <div class="min-w-0">
                                         <div class="firm-lawyer-name">{{ $member->name }}</div>
-                                        <div class="firm-lawyer-meta">{{ $member->getRoleNames()->first() ?: 'Lawyer' }}</div>
+                                        @if ($isFirmAdmin)
+                                            <div class="firm-lawyer-meta">Workspace owner</div>
+                                        @elseif ($member->lawyer?->title)
+                                            <div class="firm-lawyer-meta">{{ $member->lawyer->title }}</div>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
-                            <td class="firm-lawyer-email">{{ $member->email }}</td>
-                            <td>
+                            <td data-label="Role">
+                                <span class="firm-role-pill {{ $isFirmAdmin ? 'is-admin' : 'is-lawyer' }}">
+                                    {{ $roleLabel }}
+                                </span>
+                            </td>
+                            <td data-label="Email" class="firm-lawyer-email">{{ $member->email }}</td>
+                            <td data-label="Phone">
                                 @if ($phone)
                                     <a class="firm-lawyer-phone" href="tel:{{ preg_replace('/\s+/', '', $phone) }}">{{ $phone }}</a>
                                 @else
                                     <span class="firm-lawyer-phone is-empty">No phone</span>
                                 @endif
                             </td>
-                            <td><x-legal.badge :tone="$statusTone($status)">{{ $status }}</x-legal.badge></td>
-                            <td class="firm-lawyer-date">{{ optional($member->created_at)->format('M j, Y') }}</td>
-                            <td class="text-right">
+                            <td data-label="Status"><x-legal.badge :tone="$statusTone($status)">{{ $status }}</x-legal.badge></td>
+                            <td data-label="Date added" class="firm-lawyer-date">{{ optional($member->created_at)->format('M j, Y') }}</td>
+                            <td data-label="Actions" class="text-right">
                                 @include('firm-admin.lawyers._actions', ['member' => $member])
                             </td>
                         </tr>

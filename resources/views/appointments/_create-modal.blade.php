@@ -30,43 +30,58 @@
 
     const preferred = select.dataset.currentStart || oldStart || '';
     select.innerHTML = '<option value="">Loading…</option>';
-    if (!service.value || !date.value) {
-      select.innerHTML = '<option value="">Load slots…</option>';
+    if (!service.value) {
+      select.innerHTML = '<option value="">Select a service first</option>';
+      return;
+    }
+    if (!date.value) {
+      select.innerHTML = '<option value="">Select a date first</option>';
       return;
     }
 
-    const params = new URLSearchParams({
-      service_id: service.value,
-      date: date.value,
-      lawyer_id: lawyer?.value || '',
-    });
-    const res = await fetch(`${availabilityUrl}?${params}`);
-    const json = await res.json();
-    select.innerHTML = '';
-
-    let hasPreferred = false;
-    (json.slots || []).forEach((slot) => {
-      const opt = document.createElement('option');
-      opt.value = slot.start_at;
-      opt.textContent = new Date(slot.start_at).toLocaleString();
-      if (preferred && preferred === slot.start_at) {
-        opt.selected = true;
-        hasPreferred = true;
+    try {
+      const params = new URLSearchParams({
+        service_id: service.value,
+        date: date.value,
+        lawyer_id: lawyer?.value || '',
+      });
+      const res = await fetch(`${availabilityUrl}?${params}`, {
+        headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        credentials: 'same-origin',
+      });
+      if (!res.ok) {
+        select.innerHTML = '<option value="">Could not load slots</option>';
+        return;
       }
-      select.appendChild(opt);
-    });
+      const json = await res.json();
+      select.innerHTML = '';
 
-    // Keep the current booked slot selectable even if it no longer appears as free.
-    if (preferred && !hasPreferred) {
-      const opt = document.createElement('option');
-      opt.value = preferred;
-      opt.textContent = new Date(preferred).toLocaleString() + ' (current)';
-      opt.selected = true;
-      select.appendChild(opt);
-    }
+      let hasPreferred = false;
+      (json.slots || []).forEach((slot) => {
+        const opt = document.createElement('option');
+        opt.value = slot.start_at;
+        opt.textContent = slot.label || new Date(slot.start_at).toLocaleString();
+        if (preferred && preferred === slot.start_at) {
+          opt.selected = true;
+          hasPreferred = true;
+        }
+        select.appendChild(opt);
+      });
 
-    if (!select.options.length) {
-      select.innerHTML = '<option value="">No slots available</option>';
+      // Keep the current booked slot selectable even if it no longer appears as free.
+      if (preferred && !hasPreferred) {
+        const opt = document.createElement('option');
+        opt.value = preferred;
+        opt.textContent = (new Date(preferred).toLocaleString()) + ' (current)';
+        opt.selected = true;
+        select.appendChild(opt);
+      }
+
+      if (!select.options.length) {
+        select.innerHTML = '<option value="">No slots for this date — try another day</option>';
+      }
+    } catch (e) {
+      select.innerHTML = '<option value="">Could not load slots</option>';
     }
   }
 

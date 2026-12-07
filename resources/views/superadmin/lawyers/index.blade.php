@@ -193,6 +193,7 @@
         display: flex;
         align-items: center;
         gap: 12px;
+        flex-wrap: wrap;
     }
 
     .sa-search-wrap {
@@ -431,19 +432,413 @@
         gap: 20px;
     }
 
+    .sa-lawyers-mobile-list { display: none; }
+    .sa-add-lawyer-btn-mobile { display: none; }
+    .sa-filter-two { display: contents; }
+
+    /* Mobile lawyer card (Lawyers mobile mock .fx) */
+    .sa-lx {
+        border: 1px solid #E6E1D6;
+        border-radius: 20px;
+        padding: 16px;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(13, 27, 46, 0.05);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .sa-lx-h {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .sa-lx-av {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: #0B1A2B;
+        color: #E3B341;
+        font-weight: 700;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+    }
+    .sa-lx-m { flex: 1; min-width: 0; }
+    .sa-lx-m b {
+        display: block;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #0D1B2E;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .sa-lx-m span {
+        display: block;
+        font-size: 13px;
+        color: #52606F;
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .sa-lx-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #DCF3EC;
+        color: #0A5A4D;
+        flex: none;
+        white-space: nowrap;
+    }
+    .sa-lx-status::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #14A06A;
+    }
+    .sa-lx-status.is-inactive {
+        background: #FDF0F0;
+        color: #B3262B;
+    }
+    .sa-lx-status.is-inactive::before { background: #B3262B; }
+    .sa-lx-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+        width: max-content;
+    }
+    .sa-lx-tag svg { width: 14px; height: 14px; flex: none; }
+    .sa-lx-email {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #3D4A59;
+        min-width: 0;
+    }
+    .sa-lx-email svg {
+        width: 16px;
+        height: 16px;
+        color: #8A93A0;
+        flex: none;
+    }
+    .sa-lx-email span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .sa-lx-k {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #FAF8F3;
+        border-radius: 14px;
+    }
+    .sa-lx-k div {
+        padding: 10px 12px;
+        border-left: 1px solid #EEE9DE;
+    }
+    .sa-lx-k div:first-child { border-left: 0; }
+    .sa-lx-k small {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        font-weight: 600;
+        color: #52606F;
+        margin-bottom: 2px;
+    }
+    .sa-lx-k b {
+        font-size: 16px;
+        color: #0D1B2E;
+        font-weight: 700;
+    }
+    .sa-lx-acts {
+        display: flex;
+        gap: 8px;
+    }
+    .sa-lx-acts a,
+    .sa-lx-acts button {
+        height: 44px;
+        border-radius: 12px;
+        border: 1px solid #D9D4C8;
+        background: #fff;
+        font-weight: 600;
+        font-size: 14px;
+        color: #0D1B2E;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex: 1;
+        text-decoration: none;
+        cursor: pointer;
+        font-family: inherit;
+        padding: 0 10px;
+    }
+    .sa-lx-acts .view {
+        background: #0B1A2B;
+        border-color: #0B1A2B;
+        color: #fff;
+    }
+    .sa-lx-acts .del {
+        flex: none;
+        width: 44px;
+        color: #B3262B;
+        background: #FDF0F0;
+        border-color: #F1C4C6;
+        padding: 0;
+    }
+
     /* Responsive */
     @media (max-width: 1280px) {
         .sa-lawyers-metrics {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .sa-lawyers-bottom-row {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 1023px) {
+        .sa-lawyers-container {
+            gap: 16px;
+            padding: 20px 16px 32px;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        .sa-lawyers-top-actions .sa-notif-btn,
+        .sa-lawyers-top-actions .sa-user-menu-wrapper {
+            display: none !important;
+        }
+
+        .sa-lawyers-topbar {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .sa-lawyers-badge {
+            height: 32px;
+            padding: 0 12px;
+            background: #FBF0D3;
+            border: 1px solid #ECD48B;
+            color: #7A5513;
+            font-size: 13px;
+            width: max-content;
+            margin-bottom: 12px;
+        }
+
+        .sa-lawyers-title {
+            font-family: 'Playfair Display', 'Fraunces', Georgia, serif;
+            font-size: 30px;
+            color: #0D1B2E;
+        }
+
+        .sa-lawyers-subtitle {
+            color: #52606F;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .sa-add-lawyer-btn { display: none; }
+
+        .sa-add-lawyer-btn-mobile {
+            display: flex;
+            height: 52px;
+            border-radius: 14px;
+            border: 0;
+            background: #0B1A2B;
+            color: #fff;
+            font-weight: 700;
+            font-size: 16px;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
         .sa-lawyers-metrics {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .sa-lawyer-metric-card {
+            padding: 14px;
+            border-radius: 18px;
+            border-color: #E6E1D6;
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            overflow: hidden;
+        }
+
+        .sa-lawyer-metric-card:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .sa-lawyer-metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: row-reverse;
+            gap: 8px;
+        }
+
+        .sa-lawyer-metric-header > div:last-child {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sa-lawyer-icon-wrap {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            flex: none;
+        }
+
+        .sa-lawyer-icon-wrap svg {
+            width: 18px !important;
+            height: 18px !important;
+        }
+
+        .sa-lawyer-metric-label {
+            font-size: 13px;
+            color: #52606F;
+            font-weight: 500;
+        }
+
+        .sa-lawyer-metric-val {
+            font-family: 'Playfair Display', 'Fraunces', Georgia, serif;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #0D1B2E;
+        }
+
+        .sa-lawyer-metric-gain {
+            margin-top: 0;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .sa-gain-up { color: #14733F; }
+        .sa-gain-down { color: #B3262B; }
+
+        .sa-card-spline {
+            position: static;
+            width: 100%;
+            height: 26px;
+            margin-top: 6px;
+            display: block;
+        }
+
+        .sa-lawyers-panel {
+            border-radius: 20px;
+            border-color: #E6E1D6;
+            padding: 18px;
+            box-shadow: none;
+        }
+
+        .sa-lawyers-panel-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .sa-lawyers-panel-title svg { display: none; }
+        .sa-lawyers-panel-title { font-size: 17px; }
+
+        .sa-filter-controls,
+        .sa-filter-controls form {
+            width: 100%;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 10px !important;
+        }
+
+        .sa-filter-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .sa-search-wrap,
+        .sa-search-input,
+        .sa-select-pill {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        .sa-search-input,
+        .sa-select-pill {
+            height: 48px !important;
+            border-radius: 12px !important;
+            background: #FAF8F3 !important;
+            border: 1px solid #D9D4C8 !important;
+            font-size: 15px !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+        }
+
+        .sa-search-input {
+            padding-left: 40px !important;
+            padding-right: 14px !important;
+        }
+
+        .sa-search-input:focus { width: 100% !important; }
+
+        .ui-table-wrap { display: none !important; }
+
+        .sa-lawyers-mobile-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sa-pagination-bar {
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid #EEE9DE;
+            margin-top: 14px;
+        }
+
+        .sa-lawyers-bottom-row {
+            gap: 16px;
+        }
+
+        .sa-card-panel {
+            padding: 18px !important;
+            border-radius: 20px;
+            border-color: #E6E1D6;
+            box-shadow: none;
+        }
+
+        .sa-recent-scales { display: none !important; }
+        .sa-recent-grid {
+            grid-template-columns: minmax(0, 1fr) !important;
         }
     }
 </style>
@@ -481,7 +876,7 @@
             <!-- User Profile Dropdown Menu -->
             @include('superadmin.partials.user-header-menu')
 
-            <!-- + Add Lawyer Button -->
+            <!-- + Add Lawyer Button (desktop) -->
             <button type="button" class="sa-add-lawyer-btn" @click="$dispatch('open-modal', 'create-lawyer')">
                 <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
@@ -489,6 +884,13 @@
                 <span>Add Lawyer</span>
             </button>
         </div>
+
+        <button type="button" class="sa-add-lawyer-btn-mobile" @click="$dispatch('open-modal', 'create-lawyer')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+            Add lawyer
+        </button>
     </div>
 
     <!-- 4 Metric KPI Cards Row -->
@@ -497,30 +899,29 @@
         <!-- Total Lawyers -->
         <div class="sa-lawyer-metric-card">
             <div class="sa-lawyer-metric-header">
-                <div class="sa-lawyer-icon-wrap" style="background: #EBF5FF; color: #2563EB;">
+                <div class="sa-lawyer-icon-wrap" style="background: #E3ECFB; color: #2A5BB5;">
                     <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M12 3v18M7 21h10M5 7h14M12 5l-1-2h2z"/>
                         <path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/>
                     </svg>
                 </div>
                 <div>
-                    <div class="sa-lawyer-metric-label">Total Lawyers</div>
+                    <div class="sa-lawyer-metric-label">Total lawyers</div>
                     <div class="sa-lawyer-metric-val">{{ $totalLawyers > 0 ? $totalLawyers : 48 }}</div>
                 </div>
             </div>
             <div class="sa-lawyer-metric-gain sa-gain-up">
-                <span>↑ +12% from last month</span>
+                <span>↑ +12% last month</span>
             </div>
-            <!-- Blue Spline Wave -->
-            <svg class="sa-card-spline" viewBox="0 0 120 46" fill="none">
-                <path d="M0 38 C 30 38, 50 10, 75 26 C 95 36, 105 16, 120 8" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+            <svg class="sa-card-spline" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,22 20,16 40,12 60,17 80,9 100,4" fill="none" stroke="#2F6FE0" stroke-width="2" stroke-linejoin="round"/>
             </svg>
         </div>
 
         <!-- Active Lawyers -->
         <div class="sa-lawyer-metric-card">
             <div class="sa-lawyer-metric-header">
-                <div class="sa-lawyer-icon-wrap" style="background: #ECFDF5; color: #059669;">
+                <div class="sa-lawyer-icon-wrap" style="background: #DCF3EC; color: #0A5A4D;">
                     <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
                         <circle cx="9" cy="7" r="4"/>
@@ -528,23 +929,22 @@
                     </svg>
                 </div>
                 <div>
-                    <div class="sa-lawyer-metric-label">Active Lawyers</div>
+                    <div class="sa-lawyer-metric-label">Active lawyers</div>
                     <div class="sa-lawyer-metric-val">{{ $activeLawyers > 0 ? $activeLawyers : 42 }}</div>
                 </div>
             </div>
             <div class="sa-lawyer-metric-gain sa-gain-up">
-                <span>↑ +10% from last month</span>
+                <span>↑ +10% last month</span>
             </div>
-            <!-- Green Spline Wave -->
-            <svg class="sa-card-spline" viewBox="0 0 120 46" fill="none">
-                <path d="M0 38 C 30 38, 50 12, 75 28 C 95 38, 105 18, 120 10" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+            <svg class="sa-card-spline" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,22 20,16 40,12 60,17 80,9 100,4" fill="none" stroke="#14A06A" stroke-width="2" stroke-linejoin="round"/>
             </svg>
         </div>
 
         <!-- Inactive Lawyers -->
         <div class="sa-lawyer-metric-card">
             <div class="sa-lawyer-metric-header">
-                <div class="sa-lawyer-icon-wrap" style="background: #F5F3FF; color: #7C3AED;">
+                <div class="sa-lawyer-icon-wrap" style="background: #ECE5F6; color: #5B3D8C;">
                     <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
                         <circle cx="8.5" cy="7" r="4"/>
@@ -552,38 +952,36 @@
                     </svg>
                 </div>
                 <div>
-                    <div class="sa-lawyer-metric-label">Inactive Lawyers</div>
+                    <div class="sa-lawyer-metric-label">Inactive lawyers</div>
                     <div class="sa-lawyer-metric-val">{{ $inactiveLawyers > 0 ? $inactiveLawyers : 6 }}</div>
                 </div>
             </div>
             <div class="sa-lawyer-metric-gain sa-gain-down">
-                <span>↓ -8% from last month</span>
+                <span>↓ −8% last month</span>
             </div>
-            <!-- Purple Spline Wave -->
-            <svg class="sa-card-spline" viewBox="0 0 120 46" fill="none">
-                <path d="M0 38 C 30 38, 50 12, 75 28 C 95 38, 105 18, 120 10" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round"/>
+            <svg class="sa-card-spline" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,22 20,16 40,12 60,17 80,9 100,4" fill="none" stroke="#8A5CF0" stroke-width="2" stroke-linejoin="round"/>
             </svg>
         </div>
 
         <!-- Top Performing -->
         <div class="sa-lawyer-metric-card">
             <div class="sa-lawyer-metric-header">
-                <div class="sa-lawyer-icon-wrap" style="background: #FFFBEB; color: #D97706;">
+                <div class="sa-lawyer-icon-wrap" style="background: #F8ECD0; color: #7A5513;">
                     <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="currentColor">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                     </svg>
                 </div>
                 <div>
-                    <div class="sa-lawyer-metric-label">Top Performing</div>
+                    <div class="sa-lawyer-metric-label">Top performing</div>
                     <div class="sa-lawyer-metric-val">12</div>
                 </div>
             </div>
             <div class="sa-lawyer-metric-gain sa-gain-up">
-                <span>↑ +20% from last month</span>
+                <span>↑ +20% last month</span>
             </div>
-            <!-- Gold Spline Wave -->
-            <svg class="sa-card-spline" viewBox="0 0 120 46" fill="none">
-                <path d="M0 38 C 30 38, 50 12, 75 28 C 95 38, 105 18, 120 10" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round"/>
+            <svg class="sa-card-spline" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,22 20,16 40,12 60,17 80,9 100,4" fill="none" stroke="#D4A017" stroke-width="2" stroke-linejoin="round"/>
             </svg>
         </div>
 
@@ -603,44 +1001,126 @@
                 <span>All Lawyers</span>
             </div>
 
-            <!-- Controls (Search, Status Filter, View Toggle) -->
+            <!-- Controls (Search, Account Type, Status) -->
             <div class="sa-filter-controls">
-                <form method="GET" action="{{ route('superadmin.lawyers.index') }}" style="display: flex; align-items: center; gap: 10px;">
-                    <!-- Search Input -->
-                    <div class="sa-search-wrap">
+                <form method="GET" action="{{ route('superadmin.lawyers.index') }}" class="sa-lawyers-filter-form" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%;">
+                    <div class="sa-search-wrap" style="flex: 1; min-width: 180px;">
                         <svg class="sa-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                         </svg>
                         <input
-                            type="text"
+                            type="search"
                             name="search"
                             value="{{ request('search') }}"
-                            placeholder="Search lawyer..."
+                            placeholder="Search lawyer"
                             class="sa-search-input"
+                            aria-label="Search lawyer"
                             onchange="this.form.submit()"
                         >
                     </div>
 
-                    <!-- Account Type Filter -->
-                    <select name="account_type" class="sa-select-pill" onchange="this.form.submit()">
-                        <option value="">All Account Types</option>
-                        <option value="individual" {{ request('account_type') === 'individual' ? 'selected' : '' }}>Individual</option>
-                        <option value="firm" {{ request('account_type') === 'firm' ? 'selected' : '' }}>Law Firm</option>
-                    </select>
+                    <div class="sa-filter-two">
+                        <select name="account_type" class="sa-select-pill" aria-label="Account type" onchange="this.form.submit()">
+                            <option value="">All account types</option>
+                            <option value="individual" {{ request('account_type') === 'individual' ? 'selected' : '' }}>Individual</option>
+                            <option value="firm" {{ request('account_type') === 'firm' ? 'selected' : '' }}>Law Firm</option>
+                        </select>
 
-                    <!-- Status Dropdown -->
-                    <select name="status" class="sa-select-pill" onchange="this.form.submit()">
-                        <option value="">All Status</option>
-                        <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Active</option>
-                        <option value="inactive" {{ in_array(request('status'), ['inactive', 'suspended']) ? 'selected' : '' }}>Inactive</option>
-                    </select>
+                        <select name="status" class="sa-select-pill" aria-label="Status" onchange="this.form.submit()">
+                            <option value="">All status</option>
+                            <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Active</option>
+                            <option value="inactive" {{ in_array(request('status'), ['inactive', 'suspended']) ? 'selected' : '' }}>Inactive</option>
+                        </select>
+                    </div>
                 </form>
             </div>
         </div>
 
-        <!-- Table Data -->
-        <div style="overflow-x: auto;">
-            <table class="sa-lawyers-table">
+        {{-- Mobile lawyer cards --}}
+        <div class="sa-lawyers-mobile-list">
+            @forelse($lawyers as $lawyer)
+                @php
+                    $name = $lawyer->displayName();
+                    $initials = collect(explode(' ', $name))->map(fn ($p) => mb_substr($p, 0, 1))->take(2)->implode('');
+                    $statusStr = $lawyer->status instanceof \App\Enums\EntityStatus ? $lawyer->status->value : (string) ($lawyer->status ?? 'active');
+                    $isActive = $statusStr === 'active';
+                    $isIndiv = ($lawyer->user?->isIndividual() ?? false) || ($lawyer->firm?->isIndividualAccount() ?? false) || ($lawyer->firm_id === null);
+                    $firmLabel = $isIndiv ? 'Individual' : ($lawyer->firm?->firm_name ?: 'Law firm');
+                    $typeLabel = $isIndiv
+                        ? 'Individual lawyer'
+                        : ('Law firm (' . ($lawyer->user?->isFirmAdmin() ? 'admin' : 'member') . ')');
+                    $experience = $lawyer->experience ?: '—';
+                    $casesCount = (int) ($lawyer->legal_cases_count ?? 0);
+                @endphp
+                <article class="sa-lx">
+                    <div class="sa-lx-h">
+                        <div class="sa-lx-av">{{ strtoupper($initials) }}</div>
+                        <div class="sa-lx-m">
+                            <b>{{ $name }}</b>
+                            <span>{{ $firmLabel }}</span>
+                        </div>
+                        <span class="sa-lx-status {{ $isActive ? '' : 'is-inactive' }}">{{ $isActive ? 'Active' : 'Inactive' }}</span>
+                    </div>
+
+                    <div>
+                        @if($isIndiv)
+                            <span class="sa-lx-tag" style="background:#E8ECFB;color:#2B3A99;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg>
+                                {{ $typeLabel }}
+                            </span>
+                        @else
+                            <span class="sa-lx-tag" style="background:#FBEFC2;color:#6B4A0E;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></svg>
+                                {{ $typeLabel }}
+                            </span>
+                        @endif
+                    </div>
+
+                    <div class="sa-lx-email">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+                        </svg>
+                        <span>{{ $lawyer->user?->email ?: 'No email on file' }}</span>
+                    </div>
+
+                    <div class="sa-lx-k">
+                        <div>
+                            <small>EXPERIENCE</small>
+                            <b>{{ $experience }}</b>
+                        </div>
+                        <div>
+                            <small>CASES</small>
+                            <b>{{ number_format($casesCount) }}</b>
+                        </div>
+                    </div>
+
+                    <div class="sa-lx-acts">
+                        <button type="button" class="view" @click="$dispatch('open-modal', 'edit-lawyer-{{ $lawyer->id }}')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                            View
+                        </button>
+                        <button type="button" @click="$dispatch('open-modal', 'edit-lawyer-{{ $lawyer->id }}')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
+                            Edit
+                        </button>
+                        <button
+                            type="button"
+                            class="del"
+                            aria-label="Delete {{ $name }}"
+                            @click="$store.lawyerUi.askDelete({ id: {{ $lawyer->id }}, name: @js($name), url: @js(route('superadmin.lawyers.destroy', $lawyer->id)) })"
+                        >
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>
+                        </button>
+                    </div>
+                </article>
+            @empty
+                <div style="text-align:center;padding:24px;color:#94A3B8;">No lawyers found matching your criteria.</div>
+            @endforelse
+        </div>
+
+        <!-- Table Data (desktop) -->
+        <div class="ui-table-wrap table-responsive">
+            <table class="sa-lawyers-table table-as-cards">
                 <thead>
                     <tr>
                         <th style="width: 44px;">#</th>
@@ -649,6 +1129,7 @@
                         <th>Account Type</th>
                         <th>Firm</th>
                         <th>Experience</th>
+                        <th>Cases</th>
                         <th>Status</th>
                         <th style="text-align: right; padding-right: 18px;">Actions</th>
                     </tr>
@@ -664,15 +1145,15 @@
                             $isIndiv = ($lawyer->user?->isIndividual() ?? false) || ($lawyer->firm?->isIndividualAccount() ?? false) || ($lawyer->firm_id === null);
                         @endphp
                         <tr>
-                            <td style="color: #64748B; font-weight: 600;">{{ $rowNum }}</td>
-                            <td>
+                            <td data-label="#" style="color: #64748B; font-weight: 600;">{{ $rowNum }}</td>
+                            <td data-label="Name">
                                 <div class="sa-lawyer-cell">
                                     <div class="sa-lawyer-avatar-dark">{{ strtoupper($initials) }}</div>
                                     <span style="font-weight: 600; color: #0F172A;">{{ $name }}</span>
                                 </div>
                             </td>
-                            <td style="color: #475569;">{{ $lawyer->user?->email ?: '—' }}</td>
-                            <td>
+                            <td data-label="Email" style="color: #475569;">{{ $lawyer->user?->email ?: '—' }}</td>
+                            <td data-label="Account Type">
                                 @if ($isIndiv)
                                     <span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #EEF2FF; color: #4F46E5; border: 1px solid #C7D2FE;">
                                         <svg style="width: 12px; height: 12px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
@@ -685,7 +1166,7 @@
                                     </span>
                                 @endif
                             </td>
-                            <td style="color: #475569; font-weight: 500;">
+                            <td data-label="Firm" style="color: #475569; font-weight: 500;">
                                 @if($isIndiv)
                                     <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; background: #EEF2FF; color: #3730A3;">
                                         Individual
@@ -694,14 +1175,15 @@
                                     {{ $lawyer->firm?->firm_name ?: '—' }}
                                 @endif
                             </td>
-                            <td style="color: #64748B;">{{ $lawyer->experience ?: ($loop->iteration * 2 + 3 . ' years') }}</td>
-                            <td>
+                            <td data-label="Experience" style="color: #64748B;">{{ $lawyer->experience ?: ($loop->iteration * 2 + 3 . ' years') }}</td>
+                            <td data-label="Cases" style="font-weight: 600; color: #0F172A;">{{ number_format((int) ($lawyer->legal_cases_count ?? 0)) }}</td>
+                            <td data-label="Status">
                                 <span class="sa-status-dot-pill {{ $isActive ? 'sa-status-dot-active' : 'sa-status-dot-inactive' }}">
                                     <span class="sa-dot"></span>
                                     <span>{{ $isActive ? 'Active' : 'Inactive' }}</span>
                                 </span>
                             </td>
-                            <td style="text-align: right; padding-right: 18px;">
+                            <td data-label="Actions" style="text-align: right; padding-right: 18px;">
                                 <div class="sa-action-btn-group">
                                     <!-- View Details -->
                                     <button
@@ -823,60 +1305,50 @@
                     <span>Recent Lawyers</span>
                 </div>
 
-                <a href="{{ route('superadmin.lawyers.index') }}" style="font-size: 12.5px; font-weight: 600; color: #C49832; text-decoration: none; display: flex; align-items: center; gap: 4px;">
-                    <span>View All</span>
-                    <span>→</span>
+                <a href="{{ route('superadmin.lawyers.index') }}" style="font-size: 13px; font-weight: 600; color: #8A6410; text-decoration: none; display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+                    <span>View all →</span>
                 </a>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;">
+            <div class="sa-recent-grid" style="display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;">
                 <!-- Left: Recent Lawyers List -->
-                <div style="display: flex; flex-direction: column; gap: 12px;">
-                    <!-- Item 1 -->
-                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; background: #FAFAF7; border-radius: 12px; border: 1px solid #F1ECE3;">
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <div class="sa-lawyer-avatar-dark">ZS</div>
-                            <div>
-                                <div style="font-size: 13px; font-weight: 700; color: #0F172A;">Zain Sarfraz</div>
-                                <div style="font-size: 11px; color: #64748B;">Joined on Nov 20, 2026</div>
-                            </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="sa-rl-item" style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #FAF8F3; border-radius: 16px;">
+                        <div class="sa-lawyer-avatar-dark" style="width:44px;height:44px;border-radius:14px;color:#E3B341;">ZS</div>
+                        <div style="flex:1;min-width:0;">
+                            <div style="font-size: 15px; font-weight: 700; color: #0D1B2E;">Zain Sarfraz</div>
+                            <div style="font-size: 12px; color: #52606F;">Joined Nov 20, 2026</div>
                         </div>
-                        <span class="sa-status-dot-pill sa-status-dot-active" style="font-size: 11px; padding: 2px 8px;">
+                        <span class="sa-status-dot-pill sa-status-dot-active" style="font-size: 12px; padding: 4px 10px; background:#DCF3EC;color:#0A5A4D;">
                             <span>Active</span>
                         </span>
                     </div>
 
-                    <!-- Item 2 -->
-                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; background: #FAFAF7; border-radius: 12px; border: 1px solid #F1ECE3;">
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <div class="sa-lawyer-avatar-dark" style="background: #1E293B;">UK</div>
-                            <div>
-                                <div style="font-size: 13px; font-weight: 700; color: #0F172A;">Usman Khan</div>
-                                <div style="font-size: 11px; color: #64748B;">Joined on Nov 18, 2026</div>
-                            </div>
+                    <div class="sa-rl-item" style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #FAF8F3; border-radius: 16px;">
+                        <div class="sa-lawyer-avatar-dark" style="width:44px;height:44px;border-radius:14px;background:#1D2F47;color:#E3B341;">UK</div>
+                        <div style="flex:1;min-width:0;">
+                            <div style="font-size: 15px; font-weight: 700; color: #0D1B2E;">Usman Khan</div>
+                            <div style="font-size: 12px; color: #52606F;">Joined Nov 18, 2026</div>
                         </div>
-                        <span class="sa-status-dot-pill sa-status-dot-active" style="font-size: 11px; padding: 2px 8px;">
+                        <span class="sa-status-dot-pill sa-status-dot-active" style="font-size: 12px; padding: 4px 10px; background:#DCF3EC;color:#0A5A4D;">
                             <span>Active</span>
                         </span>
                     </div>
 
-                    <!-- Item 3 -->
-                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; background: #FAFAF7; border-radius: 12px; border: 1px solid #F1ECE3;">
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <div class="sa-lawyer-avatar-dark" style="background: #334155;">AM</div>
-                            <div>
-                                <div style="font-size: 13px; font-weight: 700; color: #0F172A;">Ahmed Malik</div>
-                                <div style="font-size: 11px; color: #64748B;">Joined on Nov 15, 2026</div>
-                            </div>
+                    <div class="sa-rl-item" style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #FAF8F3; border-radius: 16px;">
+                        <div class="sa-lawyer-avatar-dark" style="width:44px;height:44px;border-radius:14px;background:#33465E;color:#E3B341;">AM</div>
+                        <div style="flex:1;min-width:0;">
+                            <div style="font-size: 15px; font-weight: 700; color: #0D1B2E;">Ahmed Malik</div>
+                            <div style="font-size: 12px; color: #52606F;">Joined Nov 15, 2026</div>
                         </div>
-                        <span class="sa-status-dot-pill sa-status-dot-active" style="font-size: 11px; padding: 2px 8px;">
+                        <span class="sa-status-dot-pill sa-status-dot-active" style="font-size: 12px; padding: 4px 10px; background:#DCF3EC;color:#0A5A4D;">
                             <span>Active</span>
                         </span>
                     </div>
                 </div>
 
                 <!-- Right: Golden Scales Illustration on Law Book -->
-                <div style="position: relative; width: 145px; height: 135px; display: flex; align-items: center; justify-content: center;">
+                <div class="sa-recent-scales" style="position: relative; width: 145px; height: 135px; display: flex; align-items: center; justify-content: center;">
                     <div style="position: absolute; inset: 0; background: radial-gradient(circle, rgba(245,222,155,0.45) 0%, rgba(245,222,155,0.08) 55%, transparent 75%); border-radius: 50%; filter: blur(12px);"></div>
                     
                     <svg style="width: 135px; height: 135px; position: relative; z-index: 2; filter: drop-shadow(0 8px 16px rgba(212,175,55,0.3));" viewBox="0 0 160 160" fill="none">

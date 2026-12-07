@@ -1,5 +1,5 @@
 <section>
-    <h2 class="crm-panel-title">Profile information</h2>
+    <h2 class="sr-only">Profile information</h2>
     <p class="ui-muted small mb-3">
         @if ($canEditPractice ?? false)
             Update your name, email, country code, and which case law jurisdictions are shown to you.
@@ -299,7 +299,7 @@
         @endif
 
         <div class="pt-2">
-            <button class="ui-btn ui-btn-primary">Save</button>
+            <button class="ui-btn ui-btn-primary">Save changes</button>
             @if (session('status') === 'profile-updated')
                 <span class="small ui-muted ms-2">Saved.</span>
             @endif

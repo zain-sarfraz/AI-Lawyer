@@ -11,7 +11,7 @@
     $avatarTones = ['#128a82', '#3b6d9a', '#3d4f73', '#c4a35a', '#c23b4a'];
 @endphp
 
-<section class="dash-hero mb-4">
+<section class="dash-hero mb-4 min-w-0">
     <div>
         <h1 class="font-display text-[clamp(1.75rem,3vw,2.35rem)] font-bold tracking-tight">{{ $greeting }}</h1>
         <p class="mt-1 text-(--muted)">Calls, bookings, and the Synthflow line in one place.</p>

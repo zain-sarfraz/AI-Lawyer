@@ -30,7 +30,7 @@
     x-on:keydown.escape.window="if (show) show = false"
     x-show="show"
     x-cloak
-    class="ui-modal-root fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+    class="ui-modal-root fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4 md:p-6"
     style="display: none;"
     role="dialog"
     aria-modal="true"
@@ -56,7 +56,7 @@
         x-transition:leave="ease-in duration-150"
         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
         x-transition:leave-end="opacity-0 translate-y-3 scale-95"
-        class="ui-modal-panel relative flex w-full {{ $maxWidthClass }} max-h-[min(92vh,46rem)] flex-col overflow-hidden rounded-2xl border border-(--line) bg-(--surface) shadow-2xl"
+        class="ui-modal-panel relative flex w-full max-w-[100vw] {{ $maxWidthClass }} max-h-[min(92vh,46rem)] flex-col overflow-hidden rounded-t-2xl border border-(--line) bg-(--surface) shadow-2xl sm:max-w-full sm:rounded-2xl"
         @click.stop
     >
         <div class="flex shrink-0 items-start justify-between gap-3 border-b border-(--line) px-5 py-4">

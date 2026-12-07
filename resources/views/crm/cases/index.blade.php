@@ -41,7 +41,7 @@
 
     <x-legal.card>
         <div class="ui-table-wrap">
-            <table class="ui-table">
+            <table class="ui-table table-as-cards">
                 <thead>
                     <tr>
                         <th>Case no.</th>
@@ -86,12 +86,12 @@
                         ];
                     @endphp
                     <tr data-search="{{ $search }}" data-status="{{ $status }}">
-                        <td class="fw-semibold">{{ $case->case_number ?: '—' }}</td>
-                        <td>{{ $case->title }}</td>
-                        <td>{{ $case->client?->name ?: '—' }}</td>
-                        <td>{{ $case->lawyer?->displayName() ?: '—' }}</td>
-                        <td>{{ $case->opened_on?->format('Y-m-d') ?: '—' }}</td>
-                        <td>
+                        <td data-label="Case no." class="fw-semibold">{{ $case->case_number ?: '—' }}</td>
+                        <td data-label="Title">{{ $case->title }}</td>
+                        <td data-label="Client">{{ $case->client?->name ?: '—' }}</td>
+                        <td data-label="Lawyer">{{ $case->lawyer?->displayName() ?: '—' }}</td>
+                        <td data-label="Opened">{{ $case->opened_on?->format('Y-m-d') ?: '—' }}</td>
+                        <td data-label="Status">
                             <div class="d-flex flex-column gap-1">
                                 <x-legal.badge :tone="$status === 'closed' ? 'soft' : ($status === 'on_hold' ? 'pending' : 'teal')">
                                     {{ $statusLabels[$status] ?? str_replace('_', ' ', $status) }}
@@ -101,7 +101,7 @@
                                 @endif
                             </div>
                         </td>
-                        <td class="text-end">
+                        <td data-label="Actions" class="text-end">
                             <div class="table-icon-actions">
                                 <button
                                     type="button"

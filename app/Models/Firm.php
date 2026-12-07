@@ -210,6 +210,12 @@ class Firm extends Model
         return $this->hasMany(User::class)->withoutGlobalScopes();
     }
 
+    public function legalCases(): HasMany
+    {
+        // Platform superadmin has no firm context; FirmScope would otherwise match nothing.
+        return $this->hasMany(LegalCase::class)->withoutGlobalScopes();
+    }
+
     public function services(): HasMany
     {
         return $this->hasMany(Service::class)->withoutGlobalScopes();

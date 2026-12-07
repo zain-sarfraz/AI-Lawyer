@@ -24,24 +24,23 @@
 
 <form method="GET" action="{{ route('firm.lawyers.index') }}" class="mb-4 grid gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-navy-900/40 sm:grid-cols-4">
     <div class="sm:col-span-2">
-        <input name="q" value="{{ $filters['q'] }}" type="search" placeholder="Search by name, email, or phone" class="ui-field w-full">
+        <input name="q" value="{{ $filters['q'] }}" type="search" placeholder="Search by name, email, or phone" class="ui-field w-full" onchange="this.form.submit()">
     </div>
     <div>
-        <select name="status" class="ui-field w-full">
+        <select name="status" class="ui-field w-full" onchange="this.form.submit()">
             <option value="">All statuses</option>
             <option value="active" @selected($filters['status'] === 'active')>Active</option>
             <option value="inactive" @selected($filters['status'] === 'inactive')>Inactive</option>
             <option value="suspended" @selected($filters['status'] === 'suspended')>Suspended</option>
         </select>
     </div>
-    <div class="flex gap-2">
-        <select name="sort" class="ui-field w-full">
+    <div>
+        <select name="sort" class="ui-field w-full" onchange="this.form.submit()">
             <option value="newest" @selected($filters['sort'] === 'newest')>Newest</option>
             <option value="oldest" @selected($filters['sort'] === 'oldest')>Oldest</option>
             <option value="name" @selected($filters['sort'] === 'name')>Name</option>
             <option value="email" @selected($filters['sort'] === 'email')>Email</option>
         </select>
-        <button type="submit" class="ui-btn ui-btn-secondary shrink-0">Filter</button>
     </div>
 </form>
 
@@ -56,13 +55,15 @@
         </div>
     @else
         <div class="ui-table-wrap overflow-x-auto">
-            <table class="ui-table firm-lawyers-table w-full min-w-[860px] text-left text-sm">
+            <table class="ui-table firm-lawyers-table table-as-cards w-full min-w-[860px] text-left text-sm">
                 <thead>
                     <tr>
-                        <th>Lawyer</th>
+                        <th>Member</th>
+                        <th>Role</th>
                         <th>Email</th>
                         <th>Phone</th>
-                        <th>Country &amp; Cases</th>
+                        <th>Country</th>
+                        <th>Cases</th>
                         <th>Status</th>
                         <th>Date added</th>
                         <th class="text-right">Actions</th>
@@ -74,26 +75,37 @@
                             $status = $member->status?->value ?? 'inactive';
                             $phone = $member->lawyer?->phone;
                             $initials = strtoupper(collect(explode(' ', $member->name ?: 'U'))->map(fn ($p) => mb_substr($p, 0, 1))->take(2)->implode(''));
+                            $isFirmAdmin = $member->isFirmAdmin();
+                            $roleLabel = $isFirmAdmin ? 'Firm Admin' : 'Lawyer';
                         @endphp
                         <tr>
-                            <td>
+                            <td data-label="Member">
                                 <div class="firm-lawyer-identity">
-                                    <span class="firm-lawyer-avatar">{{ $initials }}</span>
+                                    <span class="firm-lawyer-avatar {{ $isFirmAdmin ? 'is-admin' : '' }}">{{ $initials }}</span>
                                     <div class="min-w-0">
                                         <div class="firm-lawyer-name">{{ $member->name }}</div>
-                                        <div class="firm-lawyer-meta">{{ $member->getRoleNames()->first() ?: 'Lawyer' }}@if($member->lawyer?->title) · {{ $member->lawyer->title }}@endif</div>
+                                        @if ($member->lawyer?->title && ! $isFirmAdmin)
+                                            <div class="firm-lawyer-meta">{{ $member->lawyer->title }}</div>
+                                        @elseif ($isFirmAdmin)
+                                            <div class="firm-lawyer-meta">Workspace owner</div>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
-                            <td class="firm-lawyer-email">{{ $member->email }}</td>
-                            <td>
+                            <td data-label="Role">
+                                <span class="firm-role-pill {{ $isFirmAdmin ? 'is-admin' : 'is-lawyer' }}">
+                                    {{ $roleLabel }}
+                                </span>
+                            </td>
+                            <td data-label="Email" class="firm-lawyer-email">{{ $member->email }}</td>
+                            <td data-label="Phone">
                                 @if ($phone)
                                     <a class="firm-lawyer-phone" href="tel:{{ preg_replace('/\s+/', '', $phone) }}">{{ $phone }}</a>
                                 @else
                                     <span class="firm-lawyer-phone is-empty">No phone</span>
                                 @endif
                             </td>
-                            <td>
+                            <td data-label="Country">
                                 @php
                                     $cCode = strtoupper((string) ($member->lawyer?->country ?? ''));
                                     $cDial = $cCode ? \App\Support\Phone\PhoneNormalizer::dialCode($cCode) : '';
@@ -106,16 +118,19 @@
                                     @forelse ($jurs->take(3) as $jur)
                                         <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10.5px] font-medium text-slate-600 dark:bg-white/10 dark:text-slate-300">{{ $jur->code }}</span>
                                     @empty
-                                        <span class="text-[11px] text-slate-400">No cases assigned</span>
+                                        <span class="text-[11px] text-slate-400">No jurisdictions</span>
                                     @endforelse
                                     @if ($jurs->count() > 3)
                                         <span class="text-[11px] text-slate-500">+{{ $jurs->count() - 3 }}</span>
                                     @endif
                                 </div>
                             </td>
-                            <td><x-legal.badge :tone="$statusTone($status)">{{ $status }}</x-legal.badge></td>
-                            <td class="firm-lawyer-date">{{ optional($member->created_at)->format('M j, Y') }}</td>
-                            <td class="text-right">
+                            <td data-label="Cases" class="font-semibold text-slate-900 dark:text-white">
+                                {{ number_format((int) ($member->lawyer?->legal_cases_count ?? 0)) }}
+                            </td>
+                            <td data-label="Status"><x-legal.badge :tone="$statusTone($status)">{{ $status }}</x-legal.badge></td>
+                            <td data-label="Date added" class="firm-lawyer-date">{{ optional($member->created_at)->format('M j, Y') }}</td>
+                            <td data-label="Actions" class="text-right">
                                 @include('firm-admin.lawyers._actions', ['member' => $member])
                             </td>
                         </tr>

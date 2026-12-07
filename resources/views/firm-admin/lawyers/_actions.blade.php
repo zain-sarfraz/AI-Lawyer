@@ -1,7 +1,8 @@
 @php
     $status = $member->status?->value ?? 'inactive';
     $phone = $member->lawyer?->phone;
-    $role = $member->getRoleNames()->first() ?: 'Lawyer';
+    $isFirmAdmin = $member->isFirmAdmin();
+    $role = $isFirmAdmin ? 'Firm Admin' : 'Lawyer';
     $title = $member->lawyer?->title;
     $initials = strtoupper(collect(explode(' ', $member->name ?: 'U'))->map(fn ($p) => mb_substr($p, 0, 1))->take(2)->implode(''));
     $jurisdictions = $member->lawyer?->jurisdictions
@@ -16,7 +17,8 @@
         'jurisdictions' => $jurisdictions ?: null,
         'title' => $title,
         'role' => $role,
-        'roleMeta' => $title ? $role.' · '.$title : $role,
+        'is_firm_admin' => $isFirmAdmin,
+        'roleMeta' => $isFirmAdmin ? 'Firm Admin · Workspace owner' : ($title ? 'Lawyer · '.$title : 'Lawyer'),
         'status' => $status,
         'initials' => $initials,
         'added_at' => optional($member->created_at)->format('M j, Y'),

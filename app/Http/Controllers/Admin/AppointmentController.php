@@ -345,8 +345,17 @@ class AppointmentController extends Controller implements HasMiddleware
             'lawyer_id' => ['nullable', 'exists:lawyers,id'],
             'date' => ['required', 'date'],
         ]);
+
+        // Firm lawyers always book against their own calendar (same as store/update).
+        $restrictedLawyerId = app(FirmContext::class)->restrictedLawyerId();
+        if ($restrictedLawyerId !== null) {
+            $data['lawyer_id'] = $restrictedLawyerId;
+        }
+
         $service = Service::query()->findOrFail($data['service_id']);
-        $lawyer = ! empty($data['lawyer_id']) ? Lawyer::query()->find($data['lawyer_id']) : null;
+        $lawyer = ! empty($data['lawyer_id'])
+            ? Lawyer::query()->withoutGlobalScopes()->find($data['lawyer_id'])
+            : null;
 
         return response()->json([
             'slots' => $this->availability->findSlots($service, \Carbon\Carbon::parse($data['date']), $lawyer),

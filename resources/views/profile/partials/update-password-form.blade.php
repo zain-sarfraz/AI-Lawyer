@@ -24,7 +24,7 @@
             <x-input-error class="mt-2 text-danger small" :messages="$errors->updatePassword->get('password_confirmation')" />
         </div>
 
-        <button class="ui-btn ui-btn-primary">Save</button>
+        <button class="ui-btn ui-btn-primary">Update password</button>
         @if (session('status') === 'password-updated')
             <span class="small ui-muted ms-2">Saved.</span>
         @endif

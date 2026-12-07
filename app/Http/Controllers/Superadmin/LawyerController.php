@@ -34,7 +34,9 @@ class LawyerController extends Controller
                 'firm',
                 'services' => fn ($q) => $q->withoutGlobalScopes(),
                 'jurisdictions',
-            ]);
+            ])
+            // Superadmin has no firm context; LegalCase FirmScope would otherwise count 0.
+            ->withCount(['legalCases' => fn ($q) => $q->withoutGlobalScopes()]);
 
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {

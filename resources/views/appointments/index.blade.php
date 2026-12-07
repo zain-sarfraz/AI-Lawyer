@@ -7,7 +7,7 @@
             <x-ui.icon name="calendar-check" class="h-5 w-5" />
         </div>
         <div>
-            <h1 class="font-display text-3xl leading-tight">Appointments</h1>
+            <h1 class="font-display page-h1 text-3xl leading-tight">Appointments</h1>
             <p class="mt-1 text-sm text-(--muted)">Verified consultations across the AI Lawyer calendar.</p>
         </div>
     </div>
@@ -35,7 +35,7 @@
 
 <x-legal.card>
     <div class="ui-table-wrap">
-        <table class="ui-table appt-table">
+        <table class="ui-table appt-table table-as-cards">
             <thead>
                 <tr>
                     <th>Name</th>
@@ -80,15 +80,15 @@
                     ];
                 @endphp
                 <tr>
-                    <td class="fw-semibold">{{ $name }}</td>
-                    <td>{{ $appointment->service?->name ?: '—' }}</td>
+                    <td data-label="Name" class="fw-semibold">{{ $name }}</td>
+                    <td data-label="Service">{{ $appointment->service?->name ?: '—' }}</td>
                     @if($showLawyerColumn ?? true)
-                        <td>{{ $appointment->lawyer?->displayName() ?: '—' }}</td>
+                        <td data-label="Lawyer">{{ $appointment->lawyer?->displayName() ?: '—' }}</td>
                     @endif
-                    <td>
+                    <td data-label="Source">
                         <x-legal.badge :tone="$sourceTone">{{ $sourceLabel }}</x-legal.badge>
                     </td>
-                    <td>
+                    <td data-label="Date">
                         <button
                             type="button"
                             class="appt-date-link"
@@ -98,8 +98,8 @@
                             {{ $detail['date'] ?? ($appointment->start_at?->format('Y-m-d') ?: '—') }}
                         </button>
                     </td>
-                    <td>{{ $detail['time'] ?? ($appointment->start_at?->format('g:i A') ?: '—') }}</td>
-                    <td>
+                    <td data-label="Time">{{ $detail['time'] ?? ($appointment->start_at?->format('g:i A') ?: '—') }}</td>
+                    <td data-label="Status">
                         <div
                             class="appt-status-cell"
                             x-data="{
@@ -162,7 +162,7 @@
                             @endif
                         </div>
                     </td>
-                    <td class="text-end">
+                    <td data-label="Actions" class="text-end">
                         <div class="table-icon-actions">
                             @if($canManageAppointments ?? false)
                                 <button

@@ -3,8 +3,8 @@
 @section('title', 'Setting')
 
 @section('content')
-<section class="mb-4">
-    <h1 class="font-display text-2xl font-extrabold tracking-tight">Setting</h1>
+<section class="mb-4 min-w-0">
+    <h1 class="font-display page-h1 text-2xl font-extrabold tracking-tight">Setting</h1>
     <p class="mt-1 text-(--muted)">Platform configuration overview. Firm CRM settings stay inside each firm workspace.</p>
 </section>
 

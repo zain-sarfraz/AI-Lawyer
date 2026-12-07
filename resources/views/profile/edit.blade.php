@@ -3,8 +3,8 @@
 @section('content')
 <x-legal.page-header title="Profile" subtitle="Account details, practice country, case law jurisdictions, and security" />
 
-<div class="row g-3">
-    <div class="col-lg-8">
+<div class="grid min-w-0 gap-4 lg:grid-cols-12 lg:items-start">
+    <div class="space-y-4 lg:col-span-8">
         @if ($lawyer && ! $canEditPractice)
             @php
                 $countryCode = strtoupper((string) ($lawyer->country ?? ''));
@@ -12,15 +12,15 @@
                 $countryName = $countryCode ? \App\Support\Phone\PhoneNormalizer::countryLabel($countryCode) : 'Not set';
                 $assignedJurisdictions = $lawyer->jurisdictions ?? collect();
             @endphp
-            <x-legal.card title="Practice Country & Case Law Access" class="mb-3">
+            <x-legal.card title="Practice Country & Case Law Access">
                 <div class="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
                     Managed by your Firm Admin — only your Firm Admin can change your country code or assigned case jurisdictions.
                 </div>
 
-                <dl class="grid gap-3 text-sm sm:grid-cols-2 mb-4">
+                <dl class="mb-4 grid gap-3 text-sm sm:grid-cols-2">
                     <div>
-                        <dt class="text-xs text-slate-500 uppercase tracking-wider">Country Code</dt>
-                        <dd class="font-semibold text-slate-900 dark:text-white mt-0.5">
+                        <dt class="text-xs uppercase tracking-wider text-slate-500">Country Code</dt>
+                        <dd class="mt-0.5 font-semibold text-slate-900 dark:text-white">
                             @if ($countryCode)
                                 {{ $countryName }} ({{ $countryCode }}@if($dialCode) · {{ $dialCode }}@endif)
                             @else
@@ -29,15 +29,15 @@
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-xs text-slate-500 uppercase tracking-wider">Practice Phone</dt>
-                        <dd class="font-semibold text-slate-900 dark:text-white mt-0.5">{{ $lawyer->phone ?: '—' }}</dd>
+                        <dt class="text-xs uppercase tracking-wider text-slate-500">Practice Phone</dt>
+                        <dd class="mt-0.5 font-semibold text-slate-900 dark:text-white">{{ $lawyer->phone ?: '—' }}</dd>
                     </div>
                 </dl>
 
                 <div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Cases Shown To You (Assigned Jurisdictions)</div>
+                    <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Cases Shown To You (Assigned Jurisdictions)</div>
                     @if ($assignedJurisdictions->isEmpty())
-                        <p class="text-sm text-slate-500 mb-0">No case law jurisdictions assigned yet. Ask your Firm Admin to assign jurisdictions to your profile.</p>
+                        <p class="mb-0 text-sm text-slate-500">No case law jurisdictions assigned yet. Ask your Firm Admin to assign jurisdictions to your profile.</p>
                     @else
                         <div class="flex flex-wrap gap-2">
                             @foreach ($assignedJurisdictions as $jur)
@@ -53,10 +53,13 @@
             </x-legal.card>
         @endif
 
-        <x-legal.card title="Profile information" class="mb-3">
+        <x-legal.card>
             @include('profile.partials.update-profile-information-form')
         </x-legal.card>
-        <x-legal.card title="Update password" class="mb-3">
+    </div>
+
+    <div class="lg:col-span-4">
+        <x-legal.card>
             @include('profile.partials.update-password-form')
         </x-legal.card>
     </div>

@@ -9,7 +9,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
@@ -18,12 +18,14 @@
 
     <style>
         :root {
-            --bg-cream: #F8F6F0;
-            --sidebar-navy: #0C0F17;
+            --bg-cream: #F6F3EC;
+            --sidebar-navy: #0B1A2B;
             --gold-gradient: linear-gradient(135deg, #F5DE9B 0%, #E3BC62 50%, #CD9A35 100%);
             --gold-primary: #D4AF37;
             --gold-light: #F7E7B4;
-            --border-light: #EBE5DB;
+            --border-light: #E6E1D6;
+            --sa-ink: #0D1B2E;
+            --sa-muted: #52606F;
         }
 
         *, *::before, *::after {
@@ -34,28 +36,32 @@
             margin: 0;
             padding: 0;
             background-color: var(--bg-cream);
-            color: #1E293B;
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--sa-ink);
+            font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
+            overflow-x: clip;
+            max-width: 100%;
         }
 
         .font-serif-title {
-            font-family: 'Fraunces', Georgia, serif;
+            font-family: 'Playfair Display', 'Fraunces', Georgia, serif;
         }
 
         /* Layout Structure */
         .sa-wrapper {
             display: flex;
-            min-height: 100vh;
+            min-height: 100dvh;
             width: 100%;
+            max-width: 100%;
             background-color: var(--bg-cream);
             position: relative;
+            overflow-x: clip;
         }
 
         /* Sidebar */
         .sa-sidebar {
             width: 250px;
+            max-width: min(250px, 85vw);
             background-color: var(--sidebar-navy);
             position: fixed;
             top: 0;
@@ -94,7 +100,7 @@
         }
 
         .sa-brand-name {
-            font-family: 'Fraunces', Georgia, serif;
+            font-family: 'Playfair Display', 'Fraunces', Georgia, serif;
             font-size: 20px;
             font-weight: 700;
             color: #FFFFFF;
@@ -204,23 +210,96 @@
         /* Main Content Container */
         .sa-main-content {
             margin-left: 250px;
-            width: calc(100% - 250px);
-            min-height: 100vh;
+            width: auto;
+            flex: 1 1 auto;
+            min-width: 0;
+            max-width: 100%;
+            min-height: 100dvh;
             padding: 28px 36px 48px;
+            padding-left: max(36px, env(safe-area-inset-left, 0px));
+            padding-right: max(36px, env(safe-area-inset-right, 0px));
             background-color: var(--bg-cream);
+            overflow-x: clip;
         }
 
-        /* Mobile Toggle Bar */
+        /* Mobile Toggle Bar — matches Superadmin (mobile) mock */
         .sa-mobile-bar {
             display: none;
             align-items: center;
             justify-content: space-between;
-            padding: 14px 20px;
+            gap: 8px;
+            height: 60px;
+            padding: 0 12px;
+            padding-left: max(12px, env(safe-area-inset-left, 0px));
+            padding-right: max(12px, env(safe-area-inset-right, 0px));
             background: #FFFFFF;
-            border-bottom: 1px solid var(--border-light);
+            border-bottom: 1px solid #E6E1D6;
             position: sticky;
             top: 0;
             z-index: 40;
+            max-width: 100%;
+        }
+
+        .sa-mobile-bar .sa-mobile-title {
+            font-family: 'Playfair Display', 'Fraunces', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #0D1B2E;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: center;
+            flex: 1;
+        }
+
+        .sa-mobile-bar .ib {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 0;
+            background: transparent;
+            color: #0D1B2E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .sa-mobile-bar .ib .bd {
+            position: absolute;
+            top: 10px;
+            right: 11px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #E5484D;
+            border: 2px solid #fff;
+        }
+
+        .sa-mobile-bar .av {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #0B1A2B;
+            color: #E3B341;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .sa-mobile-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
         }
 
         /* Global User Topbar Pill & Notifications */
@@ -298,13 +377,21 @@
         .sa-user-name {
             font-size: 13.5px;
             font-weight: 600;
-            color: #1E293B;
+            color: var(--sa-ink);
             white-space: nowrap;
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        @media (max-width: 1024px) {
+        .sa-backdrop {
+            display: none;
+        }
+
+        @media (max-width: 1023px) {
             .sa-sidebar {
                 transform: translateX(-100%);
+                width: min(250px, 85vw);
             }
             .sa-sidebar.open {
                 transform: translateX(0);
@@ -312,17 +399,43 @@
             .sa-main-content {
                 margin-left: 0;
                 width: 100%;
-                padding: 20px 16px;
+                max-width: 100%;
+                padding: 0 0 max(32px, env(safe-area-inset-bottom, 0px));
             }
             .sa-mobile-bar {
                 display: flex;
+                margin: 0;
+                width: 100%;
+                max-width: 100%;
             }
             .sa-backdrop {
                 display: block;
                 position: fixed;
                 inset: 0;
-                background: rgba(0,0,0,0.5);
+                background: rgba(11, 26, 43, 0.55);
                 z-index: 45;
+            }
+            .sa-user-name {
+                max-width: 88px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .sa-main-content {
+                padding: 0 0 32px;
+            }
+            .sa-mobile-bar {
+                margin: 0;
+                width: 100%;
+            }
+            .sa-main-content > .sa-mobile-bar + *,
+            .sa-main-content > .sa-dash-container {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+            .sa-main-content > div[style*="margin-bottom: 20px"] {
+                margin-left: 16px;
+                margin-right: 16px;
             }
         }
 
@@ -338,10 +451,10 @@
         }
 
         .ui-modal-panel h2 {
-            font-family: 'Fraunces', Georgia, serif !important;
-            color: #0F172A !important;
+            font-family: 'Playfair Display', 'Fraunces', Georgia, serif !important;
+            color: #0D1B2E !important;
             font-weight: 700 !important;
-            font-size: 22px !important;
+            font-size: clamp(1.15rem, 2vw + 0.8rem, 1.375rem) !important;
             letter-spacing: -0.01em !important;
         }
 
@@ -521,15 +634,30 @@
         }
     </style>
 </head>
-<body class="min-h-full" x-data="{ mobileOpen: false }">
+<body
+    class="min-h-full"
+    x-data="{ mobileOpen: false }"
+    :class="{ 'drawer-open': mobileOpen }"
+    @keydown.escape.window="mobileOpen = false"
+>
 
 <div class="sa-wrapper">
     
     <!-- Mobile Backdrop -->
-    <div x-show="mobileOpen" x-cloak class="sa-backdrop" @click="mobileOpen = false"></div>
+    <div
+        x-show="mobileOpen"
+        x-cloak
+        class="sa-backdrop"
+        @click="mobileOpen = false"
+        x-transition.opacity
+    ></div>
 
     <!-- Left Sidebar -->
-    <aside class="sa-sidebar" :class="mobileOpen ? 'open' : ''">
+    <aside
+        class="sa-sidebar"
+        :class="mobileOpen ? 'open' : ''"
+        @click.capture="if ($event.target.closest('a')) mobileOpen = false"
+    >
         
         <!-- Sidebar Brand Logo -->
         <div class="sa-sidebar-header">
@@ -628,15 +756,23 @@
 
     <!-- Main Content Area -->
     <div class="sa-main-content">
-        <!-- Mobile Top Bar -->
+        <!-- Mobile Top Bar (mock: menu · logo · bell+avatar) -->
         <div class="sa-mobile-bar">
-            <button type="button" @click="mobileOpen = true" style="background: none; border: 0; cursor: pointer;">
-                <svg style="width: 24px; height: 24px; color: #1E293B;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+            <button type="button" class="ib" @click="mobileOpen = true" aria-label="Open menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
                 </svg>
             </button>
-            <span style="font-family: 'Fraunces', serif; font-size: 18px; font-weight: bold; color: #0C0F17;">AI Lawyer</span>
-            <div style="width: 32px; height: 32px; border-radius: 50%; background: #0C0F17; color: #D4AF37; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold;">SA</div>
+            <div class="sa-mobile-title">AI Lawyer</div>
+            <div class="sa-mobile-bar-right">
+                <button type="button" class="ib" aria-label="Notifications">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>
+                    </svg>
+                    <span class="bd"></span>
+                </button>
+                <a href="{{ route('superadmin.profile.edit') }}" class="av" aria-label="Profile">SA</a>
+            </div>
         </div>
 
         @if(session('success'))

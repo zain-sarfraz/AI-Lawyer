@@ -11,6 +11,7 @@
         gap: 24px;
         width: 100%;
         max-width: 1520px;
+        min-width: 0;
         margin: 0 auto;
     }
 
@@ -39,7 +40,7 @@
 
     .sa-firms-title {
         font-family: 'Fraunces', Georgia, serif;
-        font-size: 36px;
+        font-size: clamp(1.75rem, 2.5vw + 1rem, 2.25rem);
         font-weight: 700;
         color: #0F172A;
         margin: 0;
@@ -64,28 +65,29 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 10px 22px;
+        padding: 10px 20px;
         border-radius: 12px;
-        background: linear-gradient(135deg, #F5DE9B 0%, #D4AF37 50%, #B88E28 100%);
-        color: #17130A;
+        background: #0C0F17;
+        color: #FFFFFF;
         font-size: 13.5px;
         font-weight: 700;
         border: 0;
         cursor: pointer;
-        box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+        box-shadow: 0 4px 14px rgba(12, 15, 23, 0.25);
         transition: all 0.2s ease;
     }
 
     .sa-create-firm-btn:hover {
+        background: #1E293B;
         transform: translateY(-2px);
-        box-shadow: 0 6px 22px rgba(212, 175, 55, 0.45);
+        box-shadow: 0 6px 20px rgba(12, 15, 23, 0.35);
     }
 
-    /* 3 Top Metric Cards */
+    /* 4 Top Metric Cards — match Lawyers layout */
     .sa-firms-metrics {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
     }
 
     .sa-firm-metric-card {
@@ -111,8 +113,8 @@
     }
 
     .sa-firm-icon-wrap {
-        width: 48px;
-        height: 48px;
+        width: 46px;
+        height: 46px;
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -121,7 +123,7 @@
     }
 
     .sa-firm-metric-label {
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 600;
         color: #64748B;
     }
@@ -156,9 +158,29 @@
         position: absolute;
         right: 0;
         bottom: 0;
-        width: 140px;
-        height: 52px;
+        width: 120px;
+        height: 46px;
         pointer-events: none;
+    }
+
+    .sa-firm-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sa-firm-avatar-dark {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #0C0F17;
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 11.5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
     }
 
     /* All Firms Panel */
@@ -192,6 +214,7 @@
         display: flex;
         align-items: center;
         gap: 12px;
+        flex-wrap: wrap;
     }
 
     .sa-search-wrap {
@@ -294,7 +317,7 @@
     }
 
     .sa-firms-table td {
-        padding: 15px 14px 15px 8px;
+        padding: 14px 14px 14px 8px;
         border-bottom: 1px solid #F8F5EE;
         vertical-align: middle;
         color: #334155;
@@ -437,13 +460,445 @@
         gap: 20px;
     }
 
+    .sa-firms-mobile-list { display: none; }
+    .sa-create-firm-btn-mobile { display: none; }
+
+    /* Firm card (mobile mock — navy header + chips) */
+    .sa-fc {
+        border: 1px solid #E6E1D6;
+        border-radius: 20px;
+        background: #fff;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 1px 2px rgba(13, 27, 46, 0.04);
+    }
+    .sa-fc-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 14px 16px;
+        background: #0B1A2B;
+        color: #fff;
+    }
+    .sa-fc-av {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #0F766E;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .sa-fc-meta { flex: 1; min-width: 0; }
+    .sa-fc-meta b {
+        display: block;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .sa-fc-meta span {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.62);
+    }
+    .sa-fc-plan {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex: none;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: #F4E6C3;
+        color: #7A5513;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    .sa-fc-plan svg { width: 12px; height: 12px; flex: none; }
+    .sa-fc-body {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px;
+        background: #fff;
+    }
+    .sa-fc-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+    }
+    .sa-fc-email {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        font-size: 13px;
+        font-weight: 500;
+        color: #3D4A59;
+    }
+    .sa-fc-email svg {
+        width: 15px;
+        height: 15px;
+        color: #8A93A0;
+        flex: none;
+    }
+    .sa-fc-email span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .sa-fc-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex: none;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: #E7F6EE;
+        color: #0A5A4D;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    .sa-fc-status::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #14733F;
+        flex: none;
+    }
+    .sa-fc-status.is-inactive {
+        background: #FDF0F0;
+        color: #B3262B;
+    }
+    .sa-fc-status.is-inactive::before { background: #B3262B; }
+    .sa-fc-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .sa-fc-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 11px;
+        border-radius: 999px;
+        background: #F4EFE4;
+        color: #3D4A59;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .sa-fc-chip svg {
+        width: 14px;
+        height: 14px;
+        color: #6B7280;
+        flex: none;
+    }
+    .sa-fc-acts {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr auto;
+        gap: 8px;
+    }
+    .sa-fc-acts a,
+    .sa-fc-acts button {
+        height: 44px;
+        border-radius: 12px;
+        border: 1px solid #D9D4C8;
+        background: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        color: #0D1B2E;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        text-decoration: none;
+        cursor: pointer;
+        font-family: inherit;
+        padding: 0 12px;
+    }
+    .sa-fc-acts .view {
+        background: #0B1A2B;
+        border-color: #0B1A2B;
+        color: #fff;
+    }
+    .sa-fc-acts .more {
+        width: 44px;
+        padding: 0;
+        color: #52606F;
+        position: relative;
+    }
+    .sa-fc-menu {
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 6px);
+        min-width: 140px;
+        background: #fff;
+        border: 1px solid #E6E1D6;
+        border-radius: 12px;
+        box-shadow: 0 10px 28px rgba(13, 27, 46, 0.12);
+        padding: 6px;
+        z-index: 5;
+        display: none;
+    }
+    .sa-fc-menu.open { display: block; }
+    .sa-fc-menu button {
+        width: 100%;
+        height: 40px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #B3262B;
+        font-size: 13px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 10px;
+        cursor: pointer;
+        justify-content: flex-start;
+    }
+    .sa-fc-menu button:hover { background: #FDF0F0; }
+
     /* Responsive */
-    @media (max-width: 1200px) {
+    @media (max-width: 1280px) {
         .sa-firms-metrics {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .sa-firms-bottom-row {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @media (max-width: 1023px) {
+        .sa-firms-container {
+            gap: 16px;
+            padding: 20px 16px 32px;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        .sa-firms-top-actions .sa-notif-btn,
+        .sa-firms-top-actions .sa-user-menu-wrapper {
+            display: none !important;
+        }
+
+        .sa-firms-topbar {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .sa-firms-badge {
+            height: 32px;
+            padding: 0 12px;
+            background: #FBF0D3;
+            border: 1px solid #ECD48B;
+            color: #7A5513;
+            font-size: 13px;
+            width: max-content;
+        }
+
+        .sa-firms-title {
+            font-family: 'Playfair Display', 'Fraunces', Georgia, serif;
+            font-size: 30px;
+            color: #0D1B2E;
+        }
+
+        .sa-firms-subtitle {
+            color: #52606F;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .sa-firms-top-actions {
+            width: 100%;
+        }
+
+        .sa-create-firm-btn {
+            display: none;
+        }
+
+        .sa-create-firm-btn-mobile {
+            display: flex;
+            height: 52px;
+            border-radius: 14px;
+            border: 0;
+            background: #0B1A2B;
+            color: #fff;
+            font-weight: 700;
+            font-size: 16px;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .sa-firms-metrics {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .sa-firm-metric-card {
+            padding: 14px;
+            border-radius: 18px;
+            border-color: #E6E1D6;
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sa-firm-metric-card:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .sa-firm-metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: row-reverse;
+            gap: 8px;
+        }
+
+        .sa-firm-metric-header > div:last-child {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sa-firm-icon-wrap {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            flex: none;
+        }
+
+        .sa-firm-icon-wrap svg {
+            width: 16px !important;
+            height: 16px !important;
+        }
+
+        .sa-firm-metric-label {
+            font-size: 13px;
+            color: #52606F;
+            font-weight: 500;
+            order: -1;
+        }
+
+        .sa-firm-metric-val {
+            font-family: 'Playfair Display', 'Fraunces', Georgia, serif;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #0D1B2E;
+        }
+
+        .sa-firm-metric-gain {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 0;
+        }
+
+        .sa-firm-metric-gain.sa-gain-up { color: #14733F; }
+        .sa-firm-metric-gain.sa-gain-down { color: #B3262B; }
+
+        .sa-card-spline {
+            position: static;
+            width: 100%;
+            height: 26px;
+            margin-top: 6px;
+            display: block;
+        }
+
+        .sa-firms-panel {
+            border-radius: 20px;
+            border-color: #E6E1D6;
+            padding: 18px;
+        }
+
+        .sa-firms-panel-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 14px;
+        }
+
+        .sa-firms-panel-title svg { display: none; }
+        .sa-firms-panel-title { font-size: 17px; }
+
+        .sa-filter-controls,
+        .sa-filter-controls form {
+            width: 100%;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 10px !important;
+        }
+
+        .sa-search-wrap,
+        .sa-search-input,
+        .sa-select-pill {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        .sa-search-input,
+        .sa-select-pill {
+            height: 48px !important;
+            border-radius: 12px !important;
+            background: #FAF8F3 !important;
+            border: 1px solid #D9D4C8 !important;
+            font-size: 15px !important;
+        }
+
+        .sa-filter-row-mobile {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .sa-filter-row-mobile .sa-select-pill {
+            flex: 1;
+        }
+
+        .ui-table-wrap { display: none !important; }
+        .sa-firms-mobile-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sa-pagination-bar {
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid #EEE9DE;
+            margin-top: 14px;
         }
     }
 </style>
@@ -462,7 +917,7 @@
             </div>
 
             <h1 class="sa-firms-title">Firms</h1>
-            <div class="sa-firms-subtitle">Each firm is an isolated workspace.</div>
+            <div class="sa-firms-subtitle">Create and manage firm workspaces across the platform.</div>
         </div>
 
         <!-- Top Right Actions -->
@@ -479,7 +934,7 @@
             <!-- User Profile Dropdown Menu -->
             @include('superadmin.partials.user-header-menu')
 
-            <!-- + Create Firm Button -->
+            <!-- + Create Firm Button (desktop) -->
             <button type="button" class="sa-create-firm-btn" @click="$dispatch('open-modal', 'create-firm')">
                 <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
@@ -487,38 +942,44 @@
                 <span>Create Firm</span>
             </button>
         </div>
+
+        <button type="button" class="sa-create-firm-btn-mobile" @click="$dispatch('open-modal', 'create-firm')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+            Create firm
+        </button>
     </div>
 
-    <!-- 3 Metric KPI Cards Row -->
+    <!-- 4 Metric KPI Cards Row -->
     <div class="sa-firms-metrics">
-        
+
         <!-- Total Firms -->
         <div class="sa-firm-metric-card">
             <div class="sa-firm-metric-header">
-                <div class="sa-firm-icon-wrap" style="background: #EBF5FF; color: #2563EB;">
+                <div class="sa-firm-icon-wrap" style="background: #E3ECFB; color: #2A5BB5;">
                     <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M3 21h18M5 21V9l7-5 7 5v12"/>
                         <path d="M9 21v-6h6v6"/>
                     </svg>
                 </div>
                 <div>
-                    <div class="sa-firm-metric-label">Total Firms</div>
-                    <div class="sa-firm-metric-val">{{ $totalFirms > 0 ? $totalFirms : 12 }}</div>
+                    <div class="sa-firm-metric-label">Total firms</div>
+                    <div class="sa-firm-metric-val">{{ $totalFirms }}</div>
                 </div>
             </div>
             <div class="sa-firm-metric-gain sa-gain-up">
-                <span>↑ +8% from last month</span>
+                <span>↑ +8% last month</span>
             </div>
-            <!-- Blue Spline Wave -->
-            <svg class="sa-card-spline" viewBox="0 0 140 52" fill="none">
-                <path d="M0 44 C 35 44, 55 12, 85 30 C 105 42, 120 18, 140 10" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+            <svg class="sa-card-spline" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,22 20,16 40,12 60,17 80,9 100,4" fill="none" stroke="#2F6FE0" stroke-width="2" stroke-linejoin="round"/>
             </svg>
         </div>
 
         <!-- Active Firms -->
         <div class="sa-firm-metric-card">
             <div class="sa-firm-metric-header">
-                <div class="sa-firm-icon-wrap" style="background: #ECFDF5; color: #059669;">
+                <div class="sa-firm-icon-wrap" style="background: #DCF3EC; color: #0A5A4D;">
                     <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
                         <circle cx="9" cy="7" r="4"/>
@@ -526,39 +987,59 @@
                     </svg>
                 </div>
                 <div>
-                    <div class="sa-firm-metric-label">Active Firms</div>
-                    <div class="sa-firm-metric-val">{{ $activeFirms > 0 ? $activeFirms : 10 }}</div>
+                    <div class="sa-firm-metric-label">Active firms</div>
+                    <div class="sa-firm-metric-val">{{ $activeFirms }}</div>
                 </div>
             </div>
             <div class="sa-firm-metric-gain sa-gain-up">
-                <span>↑ +11% from last month</span>
+                <span>↑ +11% last month</span>
             </div>
-            <!-- Green Spline Wave -->
-            <svg class="sa-card-spline" viewBox="0 0 140 52" fill="none">
-                <path d="M0 44 C 35 44, 55 14, 85 32 C 105 44, 120 20, 140 12" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+            <svg class="sa-card-spline" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,22 20,16 40,12 60,17 80,9 100,4" fill="none" stroke="#14A06A" stroke-width="2" stroke-linejoin="round"/>
             </svg>
         </div>
 
         <!-- Inactive Firms -->
         <div class="sa-firm-metric-card">
             <div class="sa-firm-metric-header">
-                <div class="sa-firm-icon-wrap" style="background: #F5F3FF; color: #7C3AED;">
+                <div class="sa-firm-icon-wrap" style="background: #ECE5F6; color: #5B3D8C;">
                     <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
                         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
                     </svg>
                 </div>
                 <div>
-                    <div class="sa-firm-metric-label">Inactive Firms</div>
-                    <div class="sa-firm-metric-val">{{ $inactiveFirms > 0 ? $inactiveFirms : 2 }}</div>
+                    <div class="sa-firm-metric-label">Inactive firms</div>
+                    <div class="sa-firm-metric-val">{{ $inactiveFirms }}</div>
                 </div>
             </div>
             <div class="sa-firm-metric-gain sa-gain-down">
-                <span>↓ -1% from last month</span>
+                <span>↓ −1% last month</span>
             </div>
-            <!-- Purple Spline Wave -->
-            <svg class="sa-card-spline" viewBox="0 0 140 52" fill="none">
-                <path d="M0 44 C 35 44, 55 14, 85 32 C 105 44, 120 20, 140 12" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round"/>
+            <svg class="sa-card-spline" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,22 20,16 40,12 60,17 80,9 100,4" fill="none" stroke="#8A5CF0" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <!-- Total Cases -->
+        <div class="sa-firm-metric-card">
+            <div class="sa-firm-metric-header">
+                <div class="sa-firm-icon-wrap" style="background: #F8ECD0; color: #7A5513;">
+                    <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="sa-firm-metric-label">Total cases</div>
+                    <div class="sa-firm-metric-val">{{ $totalCases }}</div>
+                </div>
+            </div>
+            <div class="sa-firm-metric-gain sa-gain-up">
+                <span>All workspaces</span>
+            </div>
+            <svg class="sa-card-spline" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,22 20,16 40,12 60,17 80,9 100,4" fill="none" stroke="#D4A017" stroke-width="2" stroke-linejoin="round"/>
             </svg>
         </div>
 
@@ -579,51 +1060,158 @@
 
             <!-- Controls (Search, Status Filter, View Toggle) -->
             <div class="sa-filter-controls">
-                <form method="GET" action="{{ route('superadmin.firms.index') }}" style="display: flex; align-items: center; gap: 10px;">
-                    <!-- Search Input -->
-                    <div class="sa-search-wrap">
+                <form method="GET" action="{{ route('superadmin.firms.index') }}" class="sa-firms-filter-form" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%;">
+                    <div class="sa-search-wrap" style="flex: 1; min-width: 180px;">
                         <svg class="sa-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                         </svg>
                         <input
-                            type="text"
+                            type="search"
                             name="search"
                             value="{{ request('search') }}"
-                            placeholder="Search firm..."
+                            placeholder="Search firm"
                             class="sa-search-input"
+                            aria-label="Search firm"
                             onchange="this.form.submit()"
                         >
                     </div>
 
-                    <!-- Status Dropdown -->
-                    <select name="status" class="sa-select-pill" onchange="this.form.submit()">
-                        <option value="">All Status</option>
-                        <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Active</option>
-                        <option value="inactive" {{ in_array(request('status'), ['inactive', 'suspended']) ? 'selected' : '' }}>Inactive</option>
-                    </select>
-                </form>
+                    <div class="sa-filter-row-mobile" style="display: flex; gap: 10px; align-items: center;">
+                        <select name="status" class="sa-select-pill" aria-label="Status" onchange="this.form.submit()">
+                            <option value="">All status</option>
+                            <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Active</option>
+                            <option value="inactive" {{ in_array(request('status'), ['inactive', 'suspended']) ? 'selected' : '' }}>Inactive</option>
+                        </select>
 
-                <!-- Grid/List View Toggle -->
-                <div class="sa-view-toggle">
-                    <button type="button" class="sa-view-btn active" title="Grid View">
-                        <svg style="width: 14px; height: 14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
-                            <rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
-                        </svg>
-                    </button>
-                    <button type="button" class="sa-view-btn" title="List View">
-                        <svg style="width: 14px; height: 14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
-                            <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
-                        </svg>
-                    </button>
-                </div>
+                        <div class="sa-view-toggle" aria-label="View mode">
+                            <button type="button" class="sa-view-btn active" title="Card view" aria-label="Card view">
+                                <svg style="width: 14px; height: 14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                    <rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="sa-view-btn" title="List view" aria-label="List view">
+                                <svg style="width: 14px; height: 14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+                                    <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </form>
             </div>
         </div>
 
-        <!-- Table Data -->
-        <div style="overflow-x: auto;">
-            <table class="sa-firms-table">
+        {{-- Mobile firm cards --}}
+        <div class="sa-firms-mobile-list">
+            @forelse($firms as $firm)
+                @php
+                    $isActive = ($firm->status ?? 'active') === 'active';
+                    $planName = ucfirst((string) ($firm->plan ?? 'growth'));
+                    $isIndiv = $firm->isIndividualWorkspace();
+                    $workspaceName = $firm->workspaceDisplayName();
+                    $initials = collect(explode(' ', (string) $workspaceName))->map(fn ($p) => mb_substr($p, 0, 1))->take(2)->implode('');
+                    $usersCount = (int) ($firm->users_count ?? 0);
+                    $casesCount = (int) ($firm->legal_cases_count ?? 0);
+                    $typeLabel = $isIndiv ? 'Individual lawyer' : 'Law firm';
+                @endphp
+                <div class="sa-fc" x-data="{ moreOpen: false }" @click.outside="moreOpen = false">
+                    <div class="sa-fc-top">
+                        <div class="sa-fc-av">{{ strtoupper($initials) }}</div>
+                        <div class="sa-fc-meta">
+                            <b>{{ $workspaceName }}</b>
+                            <span>{{ $typeLabel }}</span>
+                        </div>
+                        <span class="sa-fc-plan">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 16L3 7l5.5 3L12 4l3.5 6L21 7l-2 9H5zm0 2h14v2H5v-2z"/></svg>
+                            {{ $planName }}
+                        </span>
+                    </div>
+
+                    <div class="sa-fc-body">
+                        <div class="sa-fc-row">
+                            <div class="sa-fc-email">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                    <path d="M3 7l9 7 9-7"/>
+                                </svg>
+                                <span>{{ $firm->email ?: 'No email on file' }}</span>
+                            </div>
+                            <span class="sa-fc-status {{ $isActive ? '' : 'is-inactive' }}">{{ $isActive ? 'Active' : 'Inactive' }}</span>
+                        </div>
+
+                        <div class="sa-fc-chips">
+                            <span class="sa-fc-chip">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                    <circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 11a3 3 0 1 0 0-6"/><path d="M21 20c0-2.5-2-4.2-4.5-4.8"/>
+                                </svg>
+                                {{ number_format($usersCount) }} {{ $usersCount === 1 ? 'user' : 'users' }}
+                            </span>
+                            <span class="sa-fc-chip">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                    <path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>
+                                </svg>
+                                {{ number_format($casesCount) }} {{ $casesCount === 1 ? 'case' : 'cases' }}
+                            </span>
+                        </div>
+
+                        <div class="sa-fc-acts">
+                            <a class="view" href="{{ route('superadmin.firms.show', $firm) }}">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                                View
+                            </a>
+                            <button
+                                type="button"
+                                @click="
+                                    $dispatch('fill-edit-firm', {
+                                        action: @js(route('superadmin.firms.update', $firm)),
+                                        firm_name: @js($firm->firm_name),
+                                        email: @js($firm->email),
+                                        phone: @js($firm->phone),
+                                        timezone: @js($firm->timezone),
+                                        currency: @js($firm->currency),
+                                        status: @js($firm->status ?? 'active'),
+                                    });
+                                    $dispatch('open-modal', 'edit-firm');
+                                "
+                            >
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                Edit
+                            </button>
+                            <div class="more" style="position:relative;">
+                                <button type="button" class="more" aria-label="More actions" @click.stop="moreOpen = !moreOpen">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/>
+                                    </svg>
+                                </button>
+                                <div class="sa-fc-menu" :class="{ open: moreOpen }">
+                                    <button
+                                        type="button"
+                                        @click="
+                                            moreOpen = false;
+                                            $dispatch('fill-delete-firm', {
+                                                action: @js(route('superadmin.firms.destroy', $firm)),
+                                                name: @js($firm->firm_name),
+                                            });
+                                            $dispatch('open-modal', 'delete-firm');
+                                        "
+                                    >
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>
+                                        Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div style="text-align:center;padding:24px;color:#94A3B8;">No firms found matching your criteria.</div>
+            @endforelse
+        </div>
+
+        <!-- Table Data (desktop) -->
+        <div class="ui-table-wrap table-responsive">
+            <table class="sa-firms-table table-as-cards">
                 <thead>
                     <tr>
                         <th style="width: 48px;">#</th>
@@ -632,6 +1220,7 @@
                         <th>Plan &amp; Type</th>
                         <th>Status</th>
                         <th>Users</th>
+                        <th>Cases</th>
                         <th style="text-align: right; padding-right: 18px;">Actions</th>
                     </tr>
                 </thead>
@@ -643,21 +1232,25 @@
                             $planName = ucfirst((string) ($firm->plan ?? 'growth'));
                             $isIndiv = $firm->isIndividualWorkspace();
                             $workspaceName = $firm->workspaceDisplayName();
+                            $initials = collect(explode(' ', (string) $workspaceName))->map(fn ($p) => mb_substr($p, 0, 1))->take(2)->implode('');
                         @endphp
                         <tr>
-                            <td style="color: #64748B; font-weight: 600;">{{ $rowNum }}</td>
-                            <td style="font-weight: 600; color: #0F172A;">
-                                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                                    <span>{{ $workspaceName }}</span>
-                                    @if($isIndiv)
-                                        <span style="display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 9999px; font-size: 10px; font-weight: 700; background: #EEF2FF; color: #3730A3;">
-                                            Individual
-                                        </span>
-                                    @endif
+                            <td data-label="#" style="color: #64748B; font-weight: 600;">{{ $rowNum }}</td>
+                            <td data-label="Firm" style="font-weight: 600; color: #0F172A;">
+                                <div class="sa-firm-cell">
+                                    <div class="sa-firm-avatar-dark">{{ strtoupper($initials) }}</div>
+                                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                        <span>{{ $workspaceName }}</span>
+                                        @if($isIndiv)
+                                            <span style="display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 9999px; font-size: 10px; font-weight: 700; background: #EEF2FF; color: #3730A3;">
+                                                Individual
+                                            </span>
+                                        @endif
+                                    </div>
                                 </div>
                             </td>
-                            <td style="color: #475569;">{{ $firm->email ?: '—' }}</td>
-                            <td>
+                            <td data-label="Email" style="color: #475569;">{{ $firm->email ?: '—' }}</td>
+                            <td data-label="Plan &amp; Type">
                                 @if($isIndiv)
                                     <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; background: #EEF2FF; color: #3730A3;">
                                         {{ $planName }} · Individual Lawyer
@@ -668,14 +1261,15 @@
                                     </span>
                                 @endif
                             </td>
-                            <td>
+                            <td data-label="Status">
                                 <span class="sa-status-dot-pill {{ $isActive ? 'sa-status-dot-active' : 'sa-status-dot-inactive' }}">
                                     <span class="sa-dot"></span>
                                     <span>{{ $isActive ? 'Active' : 'Inactive' }}</span>
                                 </span>
                             </td>
-                            <td style="font-weight: 600; color: #0F172A;">{{ $firm->users_count > 0 ? $firm->users_count : ($loop->iteration * 2 + 1) }}</td>
-                            <td style="text-align: right; padding-right: 18px;">
+                            <td data-label="Users" style="font-weight: 600; color: #0F172A;">{{ number_format((int) ($firm->users_count ?? 0)) }}</td>
+                            <td data-label="Cases" style="font-weight: 600; color: #0F172A;">{{ number_format((int) ($firm->legal_cases_count ?? 0)) }}</td>
+                            <td data-label="Actions" style="text-align: right; padding-right: 18px;">
                                 <div class="sa-action-btn-group">
                                     <!-- View Details -->
                                     <a
