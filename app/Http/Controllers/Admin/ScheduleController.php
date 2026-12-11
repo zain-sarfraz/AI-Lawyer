@@ -101,10 +101,13 @@ class ScheduleController extends Controller implements HasMiddleware
             })
             ->values();
 
+        $hideLawyerFilter = $user && ($user->hasRole('Lawyer') || $user->isIndividual());
+
         return view('admin.schedule.index', [
             'lawyers' => $lawyers,
             'services' => $services,
             'appointments' => $appointments,
+            'hideLawyerFilter' => $hideLawyerFilter,
             'workingHours' => WorkingHour::query()->with('lawyer.user')->orderBy('day_of_week')->get(),
             'breaks' => ScheduleBreak::query()->with('lawyer.user')->orderBy('day_of_week')->get(),
             'holidays' => Holiday::query()->orderBy('date')->get(),

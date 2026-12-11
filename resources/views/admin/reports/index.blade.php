@@ -3,11 +3,11 @@
 @section('content')
 <x-legal.page-header title="Reports" subtitle="Operational snapshot for firm leadership" />
 
-<div class="row g-3 mb-4">
-    <div class="col-6 col-lg-3"><x-legal.kpi label="Leads today" :value="$stats['leads']" /></div>
-    <div class="col-6 col-lg-3"><x-legal.kpi label="Calls today" :value="$stats['calls']" /></div>
-    <div class="col-6 col-lg-3"><x-legal.kpi label="Appointments today" :value="$stats['appointments']" /></div>
-    <div class="col-6 col-lg-3"><x-legal.kpi label="Conversions today" :value="$stats['conversions']" /></div>
+<div class="reports-kpi-grid mb-4">
+    <x-legal.kpi label="Leads today" :value="$stats['leads']" />
+    <x-legal.kpi label="Calls today" :value="$stats['calls']" />
+    <x-legal.kpi label="Appointments today" :value="$stats['appointments']" />
+    <x-legal.kpi label="Conversions today" :value="$stats['conversions']" />
 </div>
 
 <x-legal.card>

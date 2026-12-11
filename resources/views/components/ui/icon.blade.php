@@ -38,6 +38,9 @@
         'book-open' => '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
         'filter' => '<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>',
         'external-link' => '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+        'credit-card' => '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+        'check' => '<path d="M20 6 9 17l-5-5"/>',
+        'person-off' => '<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 10.2-4.2M16 11l5 5M21 11l-5 5"/>',
     ];
 @endphp
 

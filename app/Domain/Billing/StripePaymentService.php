@@ -84,7 +84,10 @@ class StripePaymentService
      *     user_id: int|string,
      *     firm_id?: int|string|null,
      *     plan: string,
-     *     interval: string
+     *     interval: string,
+     *     success_url?: string,
+     *     cancel_url?: string,
+     *     renewal?: bool
      * }  $params
      */
     public function createCheckoutSession(array $params, ?string $idempotencyKey = null): StripeSession
@@ -94,14 +97,27 @@ class StripePaymentService
             $priceId = 'price_' . ($params['plan'] ?? 'starter') . '_' . ($params['interval'] ?? 'monthly');
         }
 
+        $successUrl = $params['success_url']
+            ?? url('/checkout/success?session_id={CHECKOUT_SESSION_ID}');
+        $cancelUrl = $params['cancel_url']
+            ?? url('/checkout?plan=' . $params['plan'] . '&interval=' . $params['interval']);
+
         if ($this->isDummyMode()) {
             $sessionId = 'cs_mock_' . bin2hex(random_bytes(10));
+            $dummySuccess = str_contains($successUrl, '{CHECKOUT_SESSION_ID}')
+                ? str_replace('{CHECKOUT_SESSION_ID}', $sessionId, $successUrl)
+                : (str_contains($successUrl, '?')
+                    ? $successUrl.'&session_id='.$sessionId.'&mock=1'
+                    : $successUrl.'?session_id='.$sessionId.'&mock=1');
+            if (! str_contains($dummySuccess, 'mock=1')) {
+                $dummySuccess .= (str_contains($dummySuccess, '?') ? '&' : '?').'mock=1';
+            }
 
             return StripeSession::constructFrom([
                 'id' => $sessionId,
                 'customer' => $params['customer_id'] ?? 'cus_mock_local',
                 'mode' => 'subscription',
-                'url' => url('/checkout/success?session_id=' . $sessionId . '&mock=1'),
+                'url' => $dummySuccess,
             ]);
         }
 
@@ -115,6 +131,7 @@ class StripePaymentService
             'firm_id' => isset($params['firm_id']) && $params['firm_id'] ? (string) $params['firm_id'] : '',
             'plan' => (string) $params['plan'],
             'interval' => (string) $params['interval'],
+            'renewal' => ! empty($params['renewal']) ? '1' : '0',
         ];
 
         return $this->client()->checkout->sessions->create([
@@ -130,8 +147,8 @@ class StripePaymentService
             'subscription_data' => [
                 'metadata' => $metadata,
             ],
-            'success_url' => url('/checkout/success?session_id={CHECKOUT_SESSION_ID}'),
-            'cancel_url' => url('/checkout?plan=' . $params['plan'] . '&interval=' . $params['interval']),
+            'success_url' => $successUrl,
+            'cancel_url' => $cancelUrl,
         ], $options);
     }
 

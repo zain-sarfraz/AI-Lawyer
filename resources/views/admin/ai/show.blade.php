@@ -17,17 +17,17 @@
                 Public-facing voice AI — Telnyx number + Synthflow agent kept in sync with your firm services and lawyers.
             </p>
         </div>
-        <div class="agent-header-actions">
+        <div class="agent-header-actions workspace-header-actions">
             @if($hasAgent)
                 <form method="POST" action="{{ route('ai.synthflow.sync') }}">
                     @csrf
-                    <button class="ui-btn ui-btn-brass">
+                    <button class="ui-btn ui-btn-brass w-full sm:w-auto justify-center">
                         <x-ui.icon name="refresh" class="h-4 w-4" />
                         Sync services &amp; lawyers
                     </button>
                 </form>
             @endif
-            <button type="submit" form="ai-agent-form" class="ui-btn ui-btn-primary">Update Synthflow agent</button>
+            <button type="submit" form="ai-agent-form" class="ui-btn ui-btn-primary w-full sm:w-auto justify-center">Update Synthflow agent</button>
         </div>
     </header>
 

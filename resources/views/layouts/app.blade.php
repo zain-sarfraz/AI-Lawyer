@@ -44,6 +44,7 @@
             ['group' => 'Firm Management', 'items' => [
                 ['route' => 'firm.dashboard', 'match' => 'firm.dashboard', 'label' => 'Dashboard', 'icon' => 'grid', 'permission' => null],
                 ['route' => 'firm.lawyers.index', 'match' => 'firm.lawyers.*', 'label' => 'Lawyers', 'icon' => 'users', 'permission' => null],
+                ['route' => 'firm.billing', 'match' => 'firm.billing', 'label' => 'Subscription & Billing', 'icon' => 'credit-card', 'permission' => null],
                 ['route' => 'profile.edit', 'match' => 'profile.*', 'label' => 'My Profile', 'icon' => 'shield', 'permission' => null],
             ]],
         ]
@@ -61,6 +62,7 @@
                 ['route' => 'services.index', 'match' => 'services.*', 'label' => 'Services', 'icon' => 'journal', 'permission' => 'services.manage'],
                 ['route' => 'reports.index', 'match' => 'reports.*', 'label' => 'Reports', 'icon' => 'chart', 'permission' => 'reports.view'],
                 ['route' => 'ai.show', 'match' => 'ai.*', 'label' => 'Agent Setting', 'icon' => 'mic', 'permission' => 'ai.settings.manage'],
+                ['route' => 'billing', 'match' => 'billing', 'label' => 'Subscription & Billing', 'icon' => 'credit-card', 'permission' => null],
                 ['route' => 'settings.edit', 'match' => 'settings.*', 'label' => 'Settings', 'icon' => 'gear', 'permission' => 'firm.settings.manage'],
             ]],
         ];
@@ -88,39 +90,32 @@
     <div x-show="mobileOpen" x-cloak class="fixed inset-0 z-30 bg-navy-950/50 lg:hidden" @click="mobileOpen = false"></div>
 
     <aside
-        class="fixed inset-y-0 left-0 z-40 flex flex-col border-r border-white/5 bg-navy-900 text-slate-200 transition-all duration-200 lg:sticky lg:top-0 lg:h-screen"
-        :class="[collapsed ? 'w-[4.75rem]' : 'w-64', mobileOpen ? 'translate-x-0' : '-translate-x-full max-lg:invisible lg:visible lg:translate-x-0']"
+        class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-white/5 bg-navy-900 text-slate-200 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:shrink-0"
+        :class="mobileOpen ? 'translate-x-0 pointer-events-auto' : '-translate-x-full max-lg:invisible max-lg:pointer-events-none lg:visible lg:translate-x-0 lg:pointer-events-auto'"
         @click.capture="if ($event.target.closest('a[href]')) mobileOpen = false"
     >
         <div class="relative flex items-center gap-3 px-4 py-5">
             <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 text-sm font-extrabold text-white shadow-[0_0_0_3px_rgba(18,138,130,0.28)]">AL</div>
-            <div x-show="!collapsed" x-cloak class="min-w-0 flex-1">
+            <div class="min-w-0 flex-1">
                 <div class="font-display text-lg font-semibold leading-none tracking-tight text-white">AI Lawyer</div>
                 <div class="mt-1 text-[10px] uppercase tracking-[0.14em] text-gold-400">{{ $isFirmAdminNav ? 'Firm admin' : ($isIndividual ? 'Individual practice' : 'Legal workspace') }}</div>
             </div>
-            <button
-                type="button"
-                class="absolute -right-3 top-1/2 z-50 hidden h-7 w-7 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-navy-800 text-teal-300 shadow-lg transition hover:bg-teal-500 hover:text-navy-950 lg:grid"
-                @click="toggleCollapsed()"
-                :aria-label="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-            >
-                <span x-show="!collapsed"><x-ui.icon name="chevron-left" class="h-4 w-4" /></span>
-                <span x-show="collapsed" x-cloak><x-ui.icon name="chevron-right" class="h-4 w-4" /></span>
-            </button>
             <button
                 type="button"
                 class="ml-auto grid h-8 w-8 place-items-center rounded-lg text-slate-300 hover:bg-white/5 hover:text-white lg:hidden"
                 @click="mobileOpen = false"
                 aria-label="Close menu"
             >
-                <x-ui.icon name="chevron-left" class="h-4 w-4" />
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18"/>
+                </svg>
             </button>
         </div>
 
-        <div class="sidebar-scroll flex-1 overflow-y-auto px-3 pb-5">
+        <div class="sidebar-scroll flex-1 overflow-y-auto overscroll-contain px-3 pb-5">
             @foreach($nav as $section)
                 @unless($isFirmAdminNav)
-                    <div x-show="!collapsed" x-cloak class="mb-2 mt-4 px-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">{{ $section['group'] }}</div>
+                    <div class="mb-2 mt-4 px-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">{{ $section['group'] }}</div>
                 @endunless
                 <nav class="space-y-1 {{ $isFirmAdminNav && $loop->first ? 'mt-4' : ($isFirmAdminNav ? 'mt-1' : '') }}">
                     @foreach($section['items'] as $item)
@@ -130,7 +125,7 @@
                            title="{{ $item['label'] }}"
                            class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition {{ $active ? 'bg-teal-500/20 text-teal-300 shadow-[inset_0_0_0_1px_rgba(45,212,191,0.25)]' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
                             <x-ui.icon :name="$item['icon']" class="{{ $active ? 'text-teal-300' : '' }}" />
-                            <span x-show="!collapsed" x-cloak>{{ $item['label'] }}</span>
+                            <span>{{ $item['label'] }}</span>
                         </a>
                     @endforeach
                 </nav>
@@ -139,14 +134,14 @@
 
         <div class="mt-auto border-t border-white/5 px-3 py-4">
             <div class="relative" x-data="{ open: false }" @click.outside="open = false">
-                <button type="button" class="flex w-full items-center gap-2 rounded-xl border border-white/10 py-1.5 pl-1.5 pr-2 text-left hover:bg-white/5" @click="open = !open" :class="collapsed ? 'justify-center px-1.5' : ''">
+                <button type="button" class="flex w-full items-center gap-2 rounded-xl border border-white/10 py-1.5 pl-1.5 pr-2 text-left hover:bg-white/5" @click="open = !open">
                     <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-teal-500/20 text-xs font-bold text-teal-300">{{ strtoupper($initials) }}</span>
-                    <span x-show="!collapsed" x-cloak class="min-w-0 flex-1">
+                    <span class="min-w-0 flex-1">
                         <span class="block truncate text-sm font-semibold leading-tight text-white">{{ $user->name }}</span>
                         <span class="block text-[11px] text-slate-400">{{ $roleLabel }}</span>
                     </span>
                 </button>
-                <div x-show="open" x-cloak class="absolute bottom-full left-0 z-50 mb-2 w-56 rounded-2xl border border-white/10 bg-navy-800 p-2 shadow-xl" :class="collapsed ? 'left-full top-auto bottom-0 mb-0 ml-2' : ''">
+                <div x-show="open" x-cloak class="absolute bottom-full left-0 z-50 mb-2 w-56 rounded-2xl border border-white/10 bg-navy-800 p-2 shadow-xl">
                     <a class="block rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5" href="{{ route('profile.edit') }}">Profile</a>
                     @can('firm.settings.manage')
                         <a class="block rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5" href="{{ route('settings.edit') }}">Settings</a>
@@ -162,7 +157,7 @@
 
     <div class="flex min-w-0 flex-1 flex-col overflow-x-clip">
         <!-- Top Sticky Header Bar with Bell Notification & Sound -->
-        <header class="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-white/5 bg-navy-900/90 px-4 sm:px-6 backdrop-blur-md">
+        <header class="sticky top-0 z-40 flex h-16 w-full items-center justify-between gap-2 overflow-visible border-b border-white/5 bg-navy-900 px-3 sm:px-6">
             <!-- Left: Mobile toggle & Firm indicator -->
             <div class="flex items-center gap-3">
                 <button
@@ -171,7 +166,7 @@
                     @click="mobileOpen = true"
                     aria-label="Open menu"
                 >
-                    <x-ui.icon name="chevron-right" />
+                    <x-ui.icon name="menu" class="h-5 w-5" />
                 </button>
 
                 <div class="flex items-center gap-2">
@@ -192,8 +187,8 @@
                 </div>
             </div>
 
-            <!-- Right: Search trigger, Theme toggle, and Notification Bell -->
-            <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Right: Theme toggle + Notification Bell -->
+            <div class="flex shrink-0 items-center gap-1.5 sm:gap-3">
                 <button
                     type="button"
                     @click="toggleDark()"
@@ -204,20 +199,48 @@
                     <span x-show="!dark"><x-ui.icon name="moon" class="h-4 w-4 text-slate-300" /></span>
                 </button>
 
-                @unless($isFirmAdminNav)
-                    <!-- Notification Bell Component with Blinking & Sound -->
-                    <x-navbar-appointment-notifications />
-                @endunless
+                <!-- Notification Bell Component with Blinking & Sound -->
+                <x-navbar-appointment-notifications />
             </div>
         </header>
 
+        @php
+            $topToast = session('success');
+            if (! $topToast && request()->boolean('renewed')) {
+                $topToast = 'Subscription renewed successfully.';
+            }
+            $topToastError = session('error');
+        @endphp
+        @if ($topToast)
+            <div
+                x-data="{ show: true }"
+                x-show="show"
+                x-init="setTimeout(() => show = false, 4500)"
+                x-transition.opacity.duration.300ms
+                class="pointer-events-none fixed inset-x-0 top-4 z-[100] flex justify-center px-4"
+                role="status"
+            >
+                <div class="pointer-events-auto w-full max-w-md rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900 shadow-lg dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-100">
+                    {{ $topToast }}
+                </div>
+            </div>
+        @endif
+        @if ($topToastError)
+            <div
+                x-data="{ show: true }"
+                x-show="show"
+                x-init="setTimeout(() => show = false, 5000)"
+                x-transition.opacity.duration.300ms
+                class="pointer-events-none fixed inset-x-0 top-4 z-[100] flex justify-center px-4"
+                role="alert"
+            >
+                <div class="pointer-events-auto w-full max-w-md rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800 shadow-lg dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-100">
+                    {{ $topToastError }}
+                </div>
+            </div>
+        @endif
+
         <main class="workspace-main app-main mx-auto w-full max-w-7xl min-w-0 flex-1 overflow-x-clip pt-4 pb-6 md:pt-5 md:pb-8 lg:pt-9">
-            @if(session('success'))
-                <x-ui.alert class="mb-4">{{ session('success') }}</x-ui.alert>
-            @endif
-            @if(session('error'))
-                <x-ui.alert tone="danger" class="mb-4">{{ session('error') }}</x-ui.alert>
-            @endif
             @if(isset($errors) && $errors->any())
                 <x-ui.alert tone="danger" class="mb-4">
                     <ul class="list-disc pl-4">
@@ -236,7 +259,9 @@
                         </svg>
                         <span class="text-sm font-medium">{{ $pastDueWarning }}</span>
                     </div>
-                    @if(Route::has('firm.billing'))
+                    @if(Route::has('billing'))
+                        <a href="{{ route('billing') }}" class="rounded-lg bg-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-300 hover:bg-amber-500/30">Update Billing</a>
+                    @elseif(Route::has('firm.billing'))
                         <a href="{{ route('firm.billing') }}" class="rounded-lg bg-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-300 hover:bg-amber-500/30">Update Billing</a>
                     @endif
                 </div>

@@ -153,7 +153,7 @@
             </div>
 
             <div class="ui-table-wrap case-index__table-wrap">
-                <table class="ui-table case-index__table">
+                <table class="ui-table case-index__table table-as-cards">
                     <thead>
                         <tr>
                             <th>Title</th>
@@ -169,7 +169,7 @@
                     <tbody>
                         @forelse($cases as $case)
                             <tr>
-                                <td>
+                                <td data-label="Title">
                                     <div class="case-index__title-cell">
                                         <a href="{{ route('case-research.show', $case) }}" class="case-index__title-link">
                                             {{ $pretty($case->title) }}
@@ -179,25 +179,25 @@
                                         <div class="case-index__sub">{{ $case->jurisdiction->name }}</div>
                                     @endif
                                 </td>
-                                <td class="case-index__muted">{{ $case->neutral_citation ?: ($case->citation ?: '—') }}</td>
-                                <td>
+                                <td data-label="Citation" class="case-index__muted">{{ $case->neutral_citation ?: ($case->citation ?: '—') }}</td>
+                                <td data-label="Type">
                                     @if($case->case_type)
                                         <span class="case-chip">{{ ucfirst($case->case_type) }}</span>
                                     @else
                                         —
                                     @endif
                                 </td>
-                                <td>{{ $case->court?->name ?: '—' }}</td>
-                                <td>{{ optional($case->decision_date)->format('d M Y') ?: '—' }}</td>
-                                <td>
+                                <td data-label="Court">{{ $case->court?->name ?: '—' }}</td>
+                                <td data-label="Date">{{ optional($case->decision_date)->format('d M Y') ?: '—' }}</td>
+                                <td data-label="Disposition">
                                     @if($case->dispositionLabel())
                                         <span class="case-chip case-chip--accent">{{ $case->dispositionLabel() }}</span>
                                     @else
                                         —
                                     @endif
                                 </td>
-                                <td>{{ $case->displayWinnerLabel() }}</td>
-                                <td class="case-index__action">
+                                <td data-label="Winner">{{ $case->displayWinnerLabel() }}</td>
+                                <td data-label="Actions" class="case-index__action">
                                     <a href="{{ route('case-research.show', $case) }}" class="case-index__view">View</a>
                                 </td>
                             </tr>

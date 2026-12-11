@@ -14,20 +14,20 @@
     $nextInitial = mb_strtoupper(mb_substr($nextClient, 0, 1));
 @endphp
 
-<div class="space-y-5">
+<div class="lawyer-dash space-y-5 min-w-0 max-w-full">
     {{-- Header --}}
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="min-w-0">
             <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-(--ink) tracking-tight">{{ $greeting }}</h1>
             <p class="text-sm text-(--muted) mt-0.5">{{ ($isIndividual ?? false) ? 'Individual Lawyer desk' : "{$roleLabel} desk at {$firmShort}" }}. Your appointments and records at a glance.</p>
         </div>
-        <div class="flex items-center gap-2.5">
-            <a href="{{ route('cases.index') }}" 
-               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-(--ink) border border-(--line) bg-(--surface) hover:bg-(--canvas) shadow-xs transition">
+        <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center">
+            <a href="{{ route('cases.index') }}"
+               class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-(--line) bg-(--surface) px-4 py-2.5 text-xs font-bold text-(--ink) shadow-xs transition hover:bg-(--canvas) sm:w-auto">
                 Add case
             </a>
-            <a href="{{ route('appointments.index') }}" 
-               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-xs transition">
+            <a href="{{ route('appointments.index') }}"
+               class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-teal-700 sm:w-auto">
                 New appointment
             </a>
         </div>
@@ -93,20 +93,20 @@
     </div>
 
     {{-- Two Column Layout: Left Column (Appointments & Records) + Right Column (Next Appt, Week & Clients) --}}
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <div class="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-12">
         {{-- Left Column (lg:col-span-8) --}}
-        <div class="lg:col-span-8 space-y-5">
+        <div class="min-w-0 space-y-5 lg:col-span-8">
             {{-- Card 1: My Appointments --}}
-            <div class="rounded-2xl border border-(--line) bg-(--surface) p-5 shadow-xs">
-                <div class="flex items-center justify-between mb-3">
+            <div class="min-w-0 overflow-hidden rounded-2xl border border-(--line) bg-(--surface) p-4 shadow-xs sm:p-5">
+                <div class="mb-3 flex items-center justify-between gap-3">
                     <h2 class="font-display text-base font-bold text-(--ink)">My appointments</h2>
-                    <a href="{{ route('appointments.index') }}" class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline">
+                    <a href="{{ route('appointments.index') }}" class="shrink-0 text-xs font-semibold text-teal-600 hover:underline dark:text-teal-400">
                         View all
                     </a>
                 </div>
 
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs">
+                <div class="lawyer-dash-appt-table -mx-1 overflow-x-auto px-1">
+                    <table class="w-full min-w-[480px] text-left text-xs md:min-w-0">
                         <thead>
                             <tr class="border-b border-(--line) text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                                 <th class="py-2.5 pr-3">WHEN</th>
@@ -153,76 +153,50 @@
             </div>
 
             {{-- Card 2: My Records --}}
-            <div class="rounded-2xl border border-(--line) bg-(--surface) p-5 shadow-xs">
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="font-display text-base font-bold text-(--ink)">My records</h2>
-                    <a href="{{ route('crm.documents.index') }}" class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline">
+            <div class="lawyer-dash-records min-w-0 overflow-hidden rounded-2xl border border-(--line) bg-(--surface) p-4 shadow-xs sm:p-5">
+                <div class="mb-3 flex items-center justify-between gap-3">
+                    <h2 class="min-w-0 font-display text-base font-bold text-(--ink)">My records</h2>
+                    <a href="{{ route('crm.documents.index') }}" class="shrink-0 text-xs font-semibold text-teal-600 hover:underline dark:text-teal-400">
                         Documents
                     </a>
                 </div>
 
                 {{-- Document List Items --}}
-                <div class="space-y-3 mb-5">
+                <div class="mb-5 space-y-3">
                     @forelse($documents as $doc)
                         @php
                             $filename = $doc->title ?? $doc->original_name ?? 'Document';
                             $ext = strtoupper(pathinfo($filename, PATHINFO_EXTENSION) ?: 'DOC');
-                            $client = $doc->client?->name ?: 'Sara';
+                            $client = $doc->client?->name ?: 'Client';
                         @endphp
-                        <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-500/[0.02]">
-                            <span class="inline-flex items-center justify-center h-7 w-11 rounded-md text-[10px] font-extrabold bg-[#e6f7f5] text-[#0d9488] dark:bg-teal-500/20 dark:text-teal-300 shrink-0">
+                        <div class="flex min-w-0 items-center gap-3 rounded-xl p-2 hover:bg-slate-500/[0.02]">
+                            <span class="inline-flex h-7 w-11 shrink-0 items-center justify-center rounded-md bg-[#e6f7f5] text-[10px] font-extrabold text-[#0d9488] dark:bg-teal-500/20 dark:text-teal-300">
                                 {{ $ext }}
                             </span>
                             <div class="min-w-0 flex-1">
-                                <div class="font-bold text-xs text-(--ink) truncate">{{ $filename }}</div>
-                                <div class="text-[11px] text-(--muted) mt-0.5">Client: {{ $client }}</div>
+                                <div class="truncate text-xs font-bold text-(--ink)">{{ $filename }}</div>
+                                <div class="mt-0.5 truncate text-[11px] text-(--muted)">Client: {{ $client }}</div>
                             </div>
                         </div>
                     @empty
-                        {{-- Fallback mock documents matching preview --}}
-                        <div class="flex items-center gap-3 p-2 rounded-xl">
-                            <span class="inline-flex items-center justify-center h-7 w-11 rounded-md text-[10px] font-extrabold bg-[#e6f7f5] text-[#0d9488] shrink-0">PDF</span>
-                            <div class="min-w-0 flex-1">
-                                <div class="font-bold text-xs text-(--ink)">Case file — 12.pdf</div>
-                                <div class="text-[11px] text-(--muted)">Client: Sara</div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 p-2 rounded-xl">
-                            <span class="inline-flex items-center justify-center h-7 w-11 rounded-md text-[10px] font-extrabold bg-[#e6f7f5] text-[#0d9488] shrink-0">JPG</span>
-                            <div class="min-w-0 flex-1">
-                                <div class="font-bold text-xs text-(--ink)">Case image — anders-jilden-cYrMQA7a3Wc-unsplash.jpg</div>
-                                <div class="text-[11px] text-(--muted)">Client: Sara</div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 p-2 rounded-xl">
-                            <span class="inline-flex items-center justify-center h-7 w-11 rounded-md text-[10px] font-extrabold bg-[#e6f7f5] text-[#0d9488] shrink-0">DOC</span>
-                            <div class="min-w-0 flex-1">
-                                <div class="font-bold text-xs text-(--ink)">Case file — Restaurants Testing.docx</div>
-                                <div class="text-[11px] text-(--muted)">Client: Sara</div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 p-2 rounded-xl">
-                            <span class="inline-flex items-center justify-center h-7 w-11 rounded-md text-[10px] font-extrabold bg-[#e6f7f5] text-[#0d9488] shrink-0">PNG</span>
-                            <div class="min-w-0 flex-1">
-                                <div class="font-bold text-xs text-(--ink)">Case image — carrrr.png</div>
-                                <div class="text-[11px] text-(--muted)">Client: Sara</div>
-                            </div>
-                        </div>
+                        <div class="py-4 text-center text-xs text-(--muted)">No documents yet. Add your first record below.</div>
                     @endforelse
                 </div>
 
-                {{-- Action Buttons --}}
-                <div class="flex items-center gap-2.5 pt-3 border-t border-(--line)/60">
-                    <a href="{{ route('cases.index') }}" 
-                       class="px-4 py-2 rounded-xl text-xs font-bold text-(--ink) border border-(--line) bg-(--surface) hover:bg-(--canvas) shadow-xs transition">
-                        Cases
-                    </a>
-                    <a href="{{ route('appointments.index') }}" 
-                       class="px-4 py-2 rounded-xl text-xs font-bold text-(--ink) border border-(--line) bg-(--surface) hover:bg-(--canvas) shadow-xs transition">
-                        Appointments
-                    </a>
-                    <a href="{{ route('crm.documents.index') }}" 
-                       class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-xs transition">
+                {{-- Action Buttons: stack on mobile so "Add / view records" never overlaps --}}
+                <div class="lawyer-dash-record-actions flex flex-col gap-2.5 border-t border-(--line)/60 pt-3 sm:flex-row sm:flex-wrap sm:items-center">
+                    <div class="grid grid-cols-2 gap-2.5 sm:contents">
+                        <a href="{{ route('cases.index') }}"
+                           class="inline-flex items-center justify-center rounded-xl border border-(--line) bg-(--surface) px-4 py-2.5 text-xs font-bold text-(--ink) shadow-xs transition hover:bg-(--canvas)">
+                            Cases
+                        </a>
+                        <a href="{{ route('appointments.index') }}"
+                           class="inline-flex items-center justify-center rounded-xl border border-(--line) bg-(--surface) px-4 py-2.5 text-xs font-bold text-(--ink) shadow-xs transition hover:bg-(--canvas)">
+                            Appointments
+                        </a>
+                    </div>
+                    <a href="{{ route('crm.documents.index') }}"
+                       class="inline-flex w-full items-center justify-center rounded-xl bg-teal-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-teal-700 sm:w-auto sm:ml-auto">
                         Add / view records
                     </a>
                 </div>
@@ -230,9 +204,9 @@
         </div>
 
         {{-- Right Column (lg:col-span-4) --}}
-        <div class="lg:col-span-4 space-y-5">
+        <div class="min-w-0 space-y-5 lg:col-span-4">
             {{-- Dark Navy Card: NEXT APPOINTMENT --}}
-            <div class="rounded-2xl bg-navy-950 dark:bg-slate-900 p-5 text-white shadow-xs">
+            <div class="rounded-2xl bg-navy-950 p-4 text-white shadow-xs sm:p-5 dark:bg-slate-900">
                 <div class="text-[10px] font-bold uppercase tracking-wider text-teal-400">NEXT APPOINTMENT</div>
                 <div class="font-display text-2xl font-extrabold text-white mt-1">{{ $nextDate ?: 'Tue, Oct 20' }}</div>
                 <div class="text-xs text-slate-300 mt-0.5">{{ $nextTime ?: '11:30 AM – 12:00 PM' }}</div>
@@ -256,9 +230,9 @@
             </div>
 
             {{-- Card 2: This Week Calendar Strip --}}
-            <div class="rounded-2xl border border-(--line) bg-(--surface) p-5 shadow-xs">
-                <h3 class="font-display text-sm font-bold text-(--ink) mb-3">This week</h3>
-                <div class="grid grid-cols-7 gap-1.5 text-center">
+            <div class="min-w-0 overflow-hidden rounded-2xl border border-(--line) bg-(--surface) p-4 shadow-xs sm:p-5">
+                <h3 class="mb-3 font-display text-sm font-bold text-(--ink)">This week</h3>
+                <div class="grid grid-cols-7 gap-1 text-center sm:gap-1.5">
                     @php
                         $daysList = $weekDays ?? collect([
                             ['name' => 'Mon', 'number' => '19', 'is_today' => false],

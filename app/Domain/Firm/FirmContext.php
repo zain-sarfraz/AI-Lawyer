@@ -50,9 +50,13 @@ class FirmContext
             $this->cachedUserId = $user->id;
             // Firm admins see firm-wide data; individual/firm lawyers stay scoped to their seat.
             $restricted = $user->hasRole('Lawyer') && ! $user->isFirmAdmin();
-            $this->restrictedLawyerId = $restricted
-                ? (int) Lawyer::withoutGlobalScopes()->where('user_id', $user->id)->value('id')
-                : null;
+            if (! $restricted) {
+                $this->restrictedLawyerId = null;
+            } else {
+                $lawyerId = Lawyer::withoutGlobalScopes()->where('user_id', $user->id)->value('id');
+                // Avoid lawyer_id = 0 (casts null→0) which hides every assigned row.
+                $this->restrictedLawyerId = $lawyerId ? (int) $lawyerId : null;
+            }
         }
 
         return $this->restrictedLawyerId;

@@ -96,11 +96,14 @@ Route::middleware(['auth', 'verified', 'active', 'firm', 'firm.admin'])->prefix(
     Route::get('/lawyers/{user}', [FirmLawyerController::class, 'show'])->name('lawyers.show');
     Route::put('/lawyers/{user}', [FirmLawyerController::class, 'update'])->name('lawyers.update');
     Route::patch('/lawyers/{user}/status', [FirmLawyerController::class, 'updateStatus'])->name('lawyers.status');
-    Route::get('/billing', FirmBillingController::class)->name('billing');
+    Route::get('/billing', [FirmBillingController::class, 'show'])->name('billing');
 });
 
 Route::middleware(['auth', 'verified', 'active', 'firm'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/billing', [FirmBillingController::class, 'show'])->name('billing');
+    Route::get('/billing/renew', [FirmBillingController::class, 'renew'])->name('billing.renew');
+    Route::post('/billing/renew', [FirmBillingController::class, 'renewStore'])->name('billing.renew.store');
 
     Route::resource('leads', LeadController::class)->except(['destroy']);
     Route::resource('clients', ClientController::class);

@@ -5,13 +5,13 @@
     $userInitials = strtoupper(substr($userName, 0, 2));
 @endphp
 
-<div class="sa-user-menu-wrapper" x-data="{ open: false }" @click.outside="open = false" style="position: relative; display: inline-block;">
+<div class="sa-user-menu-wrapper" data-sa-user-menu style="position: relative; display: inline-block;">
     <!-- Profile Pill Trigger Button -->
     <button
         type="button"
         class="sa-user-pill"
-        @click="open = !open"
-        :aria-expanded="open"
+        data-sa-user-trigger
+        aria-expanded="false"
         aria-label="User menu"
         style="
             display: inline-flex;
@@ -33,14 +33,15 @@
             {{ $userName }}
         </span>
         <svg
-            style="width: 15px; height: 15px; min-width: 15px; max-width: 15px; color: #94A3B8; transition: transform 0.2s ease;"
-            :style="open ? 'transform: rotate(180deg)' : ''"
+            class="sa-user-chevron"
+            data-sa-user-chevron
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2.5"
+            stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
+            aria-hidden="true"
         >
             <path d="M6 9l6 6 6-6"/>
         </svg>
@@ -48,14 +49,8 @@
 
     <!-- Dropdown Modal Menu -->
     <div
-        x-show="open"
-        x-transition:enter="transition ease-out duration-150"
-        x-transition:enter-start="opacity-0 transform scale-95"
-        x-transition:enter-end="opacity-100 transform scale-100"
-        x-transition:leave="transition ease-in duration-100"
-        x-transition:leave-start="opacity-100 transform scale-100"
-        x-transition:leave-end="opacity-0 transform scale-95"
-        x-cloak
+        data-sa-user-dropdown
+        hidden
         style="
             position: absolute;
             top: calc(100% + 8px);
@@ -66,7 +61,7 @@
             border-radius: 18px;
             padding: 16px;
             box-shadow: 0 12px 36px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
-            z-index: 100;
+            z-index: 9999;
         "
     >
         <!-- Header Info -->
@@ -140,3 +135,45 @@
         </div>
     </div>
 </div>
+
+<script>
+    (function () {
+        if (window.__saUserMenuBound) return;
+        window.__saUserMenuBound = true;
+
+        function closeAll(except) {
+            document.querySelectorAll('[data-sa-user-menu]').forEach(function (wrap) {
+                if (wrap === except) return;
+                var dd = wrap.querySelector('[data-sa-user-dropdown]');
+                var btn = wrap.querySelector('[data-sa-user-trigger]');
+                var chev = wrap.querySelector('[data-sa-user-chevron]');
+                if (dd) dd.hidden = true;
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+                if (chev) chev.classList.remove('is-open');
+            });
+        }
+
+        document.addEventListener('click', function (e) {
+            var trigger = e.target.closest('[data-sa-user-trigger]');
+            if (trigger) {
+                var wrap = trigger.closest('[data-sa-user-menu]');
+                var dd = wrap && wrap.querySelector('[data-sa-user-dropdown]');
+                var chev = wrap && wrap.querySelector('[data-sa-user-chevron]');
+                if (!dd) return;
+                var willOpen = dd.hidden;
+                closeAll(willOpen ? wrap : null);
+                dd.hidden = !willOpen;
+                trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                if (chev) chev.classList.toggle('is-open', willOpen);
+                return;
+            }
+            if (!e.target.closest('[data-sa-user-menu]')) {
+                closeAll(null);
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeAll(null);
+        });
+    })();
+</script>

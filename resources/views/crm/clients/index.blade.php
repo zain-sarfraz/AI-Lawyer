@@ -48,7 +48,7 @@
     aria-hidden="true"
 ></div>
 
-<div x-data="liveTableSearch(@js($filters['q'] ?? ''))">
+<div x-data="liveTableSearch(@js($filters['q'] ?? ''))" class="clients-page">
     <x-legal.page-header title="Clients" subtitle="Customers who reached you by call — name, phone, services, and appointments">
         <x-slot:actions>
             @can('clients.manage')
@@ -70,16 +70,16 @@
         </div>
     </div>
 
-    <x-legal.card>
+    <x-legal.card class="clients-card-panel">
         <div class="ui-table-wrap">
-            <table class="ui-table table-as-cards">
+            <table class="ui-table table-as-cards clients-table">
                 <thead>
                     <tr>
-                        <th>Client no.</th>
-                        <th>Name</th>
+                        <th>Client</th>
                         <th>Email</th>
                         <th>Service</th>
                         <th>Appointments</th>
+                        <th>Status</th>
                         <th class="text-end">Actions</th>
                     </tr>
                 </thead>
@@ -96,40 +96,54 @@
                             $card['status'],
                         ]))));
                         $isActive = $card['status'] === 'active';
+                        $initial = strtoupper(substr(trim($card['name']), 0, 1) ?: '?');
                     @endphp
-                    <tr data-search="{{ $search }}">
-                        <td data-label="Client no." class="fw-semibold">{{ $card['client_number'] ?: '—' }}</td>
-                        <td data-label="Name">
-                            <div class="fw-semibold">{{ $card['name'] }}</div>
-                            <div class="small ui-muted">{{ $card['phone'] ?: '—' }}</div>
+                    <tr data-search="{{ $search }}" class="clients-table-row">
+                        <td data-label="Client">
+                            <div class="client-identity">
+                                <div class="client-avatar" aria-hidden="true">{{ $initial }}</div>
+                                <div class="client-name-cell">
+                                    <div class="fw-semibold">{{ $card['name'] }}</div>
+                                    <div class="small ui-muted">
+                                        <span>{{ $card['client_number'] ?: '—' }}</span>
+                                        @if($card['phone'])
+                                            <span> · {{ $card['phone'] }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
                         </td>
-                        <td data-label="Email">{{ $card['email'] ?: '—' }}</td>
-                        <td data-label="Service">{{ implode(', ', $card['services']) ?: '—' }}</td>
+                        <td data-label="Email"><span>{{ $card['email'] ?: '—' }}</span></td>
+                        <td data-label="Service"><span>{{ implode(', ', $card['services']) ?: '—' }}</span></td>
                         <td data-label="Appointments">
-                            <button type="button" class="ui-btn ui-btn-ghost" style="padding:0.35rem 0.65rem" @click="$store.clientUi.openDetails(@js($card))">
+                            <button type="button" class="ui-btn ui-btn-ghost client-appt-btn" @click="$store.clientUi.openDetails(@js($card))">
                                 {{ $card['appointments_count'] }} appt{{ $card['appointments_count'] === 1 ? '' : 's' }}
                             </button>
                         </td>
+                        <td data-label="Status">
+                            <span class="client-status-pill {{ $isActive ? 'is-active' : 'is-inactive' }}">
+                                {{ $isActive ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
                         <td data-label="Actions">
                             <div class="client-actions">
+                                <button type="button" class="lawyer-action is-details" @click="$store.clientUi.openDetails(@js($card))">
+                                    Details
+                                </button>
+                                <button type="button" class="lawyer-action is-edit" @click="$store.clientUi.openEdit({{ $client->id }})">
+                                    Edit
+                                </button>
                                 <form method="POST" action="{{ route('clients.status', $client) }}">
                                     @csrf
                                     @method('PATCH')
                                     <input type="hidden" name="status" value="{{ $isActive ? 'inactive' : 'active' }}">
-                                    <button type="submit" class="lawyer-action {{ $isActive ? 'is-edit' : 'is-details' }}" style="width:auto;padding:0.4rem 0.6rem">
-                                        {{ $isActive ? 'Inactive' : 'Active' }}
+                                    <button type="submit" class="lawyer-action is-edit">
+                                        {{ $isActive ? 'Deactivate' : 'Activate' }}
                                     </button>
                                 </form>
-                                <button type="button" class="lawyer-action is-details" style="width:auto;padding:0.4rem 0.6rem" @click="$store.clientUi.openDetails(@js($card))">
-                                    Details
-                                </button>
-                                <button type="button" class="lawyer-action is-edit" style="width:auto;padding:0.4rem 0.6rem" @click="$store.clientUi.openEdit({{ $client->id }})">
-                                    Edit
-                                </button>
                                 <button
                                     type="button"
                                     class="lawyer-action is-delete"
-                                    style="width:auto;padding:0.4rem 0.6rem"
                                     @click="$store.clientUi.askDelete({ name: @js($card['name']), url: @js($card['deleteUrl']) })"
                                 >
                                     Delete

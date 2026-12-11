@@ -360,6 +360,20 @@
             background: #FAFAF7;
         }
 
+        .sa-user-chevron {
+            width: 12px;
+            height: 12px;
+            min-width: 12px;
+            max-width: 12px;
+            flex-shrink: 0;
+            color: #94A3B8;
+            transition: transform 0.2s ease;
+        }
+
+        .sa-user-chevron.is-open {
+            transform: rotate(180deg);
+        }
+
         .sa-user-avatar {
             width: 32px;
             height: 32px;
@@ -764,15 +778,20 @@
                 </svg>
             </button>
             <div class="sa-mobile-title">AI Lawyer</div>
-            <div class="sa-mobile-bar-right">
-                <button type="button" class="ib" aria-label="Notifications">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                        <path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>
-                    </svg>
-                    <span class="bd"></span>
-                </button>
-                <a href="{{ route('superadmin.profile.edit') }}" class="av" aria-label="Profile">SA</a>
-            </div>
+            @unless (request()->routeIs('superadmin.firms.*', 'superadmin.lawyers.*', 'superadmin.appointments.*'))
+                <div class="sa-mobile-bar-right">
+                    <button type="button" class="ib" aria-label="Notifications">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>
+                        </svg>
+                        <span class="bd"></span>
+                    </button>
+                    <a href="{{ route('superadmin.profile.edit') }}" class="av" aria-label="Profile">SA</a>
+                </div>
+            @else
+                {{-- Keep title centered when right actions are hidden --}}
+                <div class="sa-mobile-bar-right" style="width: 44px;" aria-hidden="true"></div>
+            @endunless
         </div>
 
         @if(session('success'))

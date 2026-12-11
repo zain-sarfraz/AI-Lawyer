@@ -177,14 +177,11 @@ Alpine.data('lawyerPracticeForm', (initialCountry = '', initialLocal = '', juris
 
 Alpine.data('shell', () => ({
     mobileOpen: false,
-    collapsed: localStorage.getItem('sidebar') === 'collapsed',
+    // Sidebar collapse control removed — keep rail always expanded.
+    collapsed: false,
     dark: document.documentElement.classList.contains('dark'),
     palette: false,
     query: '',
-    toggleCollapsed() {
-        this.collapsed = !this.collapsed;
-        localStorage.setItem('sidebar', this.collapsed ? 'collapsed' : 'open');
-    },
     toggleDark() {
         this.dark = !this.dark;
         document.documentElement.classList.toggle('dark', this.dark);

@@ -41,22 +41,22 @@
     <a href="{{ route('firm.lawyers.index') }}" class="text-sm font-semibold text-teal-600 hover:text-teal-500">Open full lawyers page →</a>
 </div>
 
-<form method="GET" action="{{ route('firm.dashboard') }}" class="mb-4 grid gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-navy-900/40 sm:grid-cols-4">
-    <div class="sm:col-span-2">
+<form method="GET" action="{{ route('firm.dashboard') }}" class="firm-admin-filters mb-4 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-navy-900/40 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="sm:col-span-2 min-w-0">
         <label class="sr-only" for="q">Search</label>
-        <input id="q" name="q" value="{{ $filters['q'] }}" type="search" placeholder="Search by name, email, or phone" class="ui-field w-full" onchange="this.form.submit()">
+        <input id="q" name="q" value="{{ $filters['q'] }}" type="search" placeholder="Search by name, email, or phone" class="ui-field w-full max-w-full" onchange="this.form.submit()">
     </div>
-    <div>
+    <div class="min-w-0">
         <label class="sr-only" for="status">Status</label>
-        <select id="status" name="status" class="ui-field w-full" onchange="this.form.submit()">
+        <select id="status" name="status" class="ui-field w-full max-w-full" onchange="this.form.submit()">
             <option value="">All statuses</option>
             <option value="active" @selected($filters['status'] === 'active')>Active</option>
             <option value="inactive" @selected($filters['status'] === 'inactive')>Inactive</option>
             <option value="suspended" @selected($filters['status'] === 'suspended')>Suspended</option>
         </select>
     </div>
-    <div>
-        <select name="sort" class="ui-field w-full" onchange="this.form.submit()">
+    <div class="min-w-0">
+        <select name="sort" class="ui-field w-full max-w-full" onchange="this.form.submit()">
             <option value="newest" @selected($filters['sort'] === 'newest')>Newest</option>
             <option value="oldest" @selected($filters['sort'] === 'oldest')>Oldest</option>
             <option value="name" @selected($filters['sort'] === 'name')>Name</option>
@@ -75,8 +75,8 @@
             @endif
         </div>
     @else
-        <div class="ui-table-wrap overflow-x-auto">
-            <table class="ui-table firm-lawyers-table table-as-cards w-full min-w-[860px] text-left text-sm">
+        <div class="ui-table-wrap max-w-full overflow-x-auto">
+            <table class="ui-table firm-lawyers-table table-as-cards w-full min-w-[960px] text-left text-sm">
                 <thead>
                     <tr>
                         <th>Member</th>
@@ -101,7 +101,7 @@
                             <td data-label="Member">
                                 <div class="firm-lawyer-identity">
                                     <span class="firm-lawyer-avatar {{ $isFirmAdmin ? 'is-admin' : '' }}">{{ $initials }}</span>
-                                    <div class="min-w-0">
+                                    <div class="firm-lawyer-copy">
                                         <div class="firm-lawyer-name">{{ $member->name }}</div>
                                         @if ($isFirmAdmin)
                                             <div class="firm-lawyer-meta">Workspace owner</div>

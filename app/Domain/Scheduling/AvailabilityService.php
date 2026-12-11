@@ -202,6 +202,7 @@ class AvailabilityService
         Lawyer $lawyer,
         CarbonInterface|string $startAt,
         ?int $ignoreAppointmentId = null,
+        bool $enforceWindows = true,
     ): bool {
         $firm = $this->firmService->current();
         $timezone = $this->clock->timezone($firm);
@@ -216,16 +217,17 @@ class AvailabilityService
             : (int) $firm->buffer_minutes;
         $localEnd = $localStart->copy()->addMinutes($duration);
 
-        if (! $this->fitsWindow($lawyer, $localStart, $localEnd, $firm, $timezone)) {
+        // Staff / mobile calendar booking can place appointments outside published AI windows.
+        if ($enforceWindows && ! $this->fitsWindow($lawyer, $localStart, $localEnd, $firm, $timezone)) {
             return false;
         }
 
-        if ($localStart->lt($this->clock->now($firm)->addMinutes((int) $firm->min_notice_minutes))) {
+        if ($enforceWindows && $localStart->lt($this->clock->now($firm)->addMinutes((int) $firm->min_notice_minutes))) {
             return false;
         }
 
         $horizonEnd = $this->clock->now($firm)->startOfDay()->addDays((int) $firm->booking_horizon_days)->endOfDay();
-        if ($localStart->gt($horizonEnd)) {
+        if ($enforceWindows && $localStart->gt($horizonEnd)) {
             return false;
         }
 

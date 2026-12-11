@@ -8,6 +8,7 @@ use App\Domain\Audit\AuditLogService;
 use App\Domain\Calendar\CalendarSyncProvider;
 use App\Domain\CRM\ClientService;
 use App\Domain\CRM\LeadService;
+use App\Domain\Firm\FirmContext;
 use App\Domain\Firm\FirmService;
 use App\Domain\Notifications\NotificationService;
 use App\Domain\Scheduling\AvailabilityService;
@@ -41,9 +42,22 @@ class BookAppointment
 
     public function execute(array $payload): BookingResult
     {
-        $service = Service::query()->find($payload['service_id'] ?? null);
-        $type = AppointmentType::query()->find($payload['appointment_type_id'] ?? null);
-        $lawyer = Lawyer::query()->find($payload['lawyer_id'] ?? null);
+        // Look up without FirmScope first — public/mobile creates may not have
+        // firm context until we resolve it from the lawyer seat.
+        $lawyer = Lawyer::withoutGlobalScopes()->find($payload['lawyer_id'] ?? null);
+        if ($lawyer?->firm_id) {
+            $context = app(FirmContext::class);
+            if ($context->id() === null) {
+                $context->set((int) $lawyer->firm_id);
+            }
+        }
+
+        $service = Service::query()->find($payload['service_id'] ?? null)
+            ?? Service::withoutGlobalScopes()->find($payload['service_id'] ?? null);
+        $type = AppointmentType::query()->find($payload['appointment_type_id'] ?? null)
+            ?? AppointmentType::withoutGlobalScopes()->find($payload['appointment_type_id'] ?? null);
+        $lawyer = $lawyer
+            ?? Lawyer::query()->find($payload['lawyer_id'] ?? null);
 
         if (! $lawyer || (! $service && ! $type)) {
             return BookingResult::fail('INVALID_INPUT', 'A lawyer and an appointment type or service are required.');
@@ -92,7 +106,15 @@ class BookAppointment
                     ->lockForUpdate()
                     ->get(['id']);
 
-                if (! $this->availability->isSlotAvailable($bookable, $lawyer, $startUtc->toIso8601String())) {
+                $source = (string) ($payload['source'] ?? 'staff');
+                $enforceWindows = $source === 'phone_ai';
+                if (! $this->availability->isSlotAvailable(
+                    $bookable,
+                    $lawyer,
+                    $startUtc->toIso8601String(),
+                    null,
+                    $enforceWindows,
+                )) {
                     return null;
                 }
 

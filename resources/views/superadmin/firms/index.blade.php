@@ -922,18 +922,6 @@
 
         <!-- Top Right Actions -->
         <div class="sa-firms-top-actions">
-            <!-- Notification Bell -->
-            <button type="button" class="sa-notif-btn" aria-label="Notifications">
-                <svg style="width: 19px; height: 19px; color: #475569;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                </svg>
-                <span class="sa-notif-dot"></span>
-            </button>
-
-            <!-- User Profile Dropdown Menu -->
-            @include('superadmin.partials.user-header-menu')
-
             <!-- + Create Firm Button (desktop) -->
             <button type="button" class="sa-create-firm-btn" @click="$dispatch('open-modal', 'create-firm')">
                 <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">

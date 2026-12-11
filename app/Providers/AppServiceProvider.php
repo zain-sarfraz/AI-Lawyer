@@ -10,11 +10,13 @@ use App\Domain\Legal\Contracts\LegalDataProvider;
 use App\Domain\Legal\LegalDataProviderRegistry;
 use App\Domain\Scheduling\FirmTime;
 use App\Models\FirmSetting;
+use App\Models\PersonalAccessToken;
 use App\Policies\FirmPolicy;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Sanctum\Sanctum;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -39,6 +41,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Sanctum::usePersonalAccessTokenModel(PersonalAccessToken::class);
+
         Auth::provider('firm-eloquent', function ($app, array $config) {
             return new FirmAwareUserProvider($app['hash'], $config['model']);
         });

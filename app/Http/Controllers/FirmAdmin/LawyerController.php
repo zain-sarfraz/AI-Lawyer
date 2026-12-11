@@ -58,9 +58,24 @@ class LawyerController extends Controller
 
         $lawyers = $query->paginate(15)->withQueryString();
 
+        $roster = User::query()
+            ->withoutGlobalScopes()
+            ->where('firm_id', $firm->id)
+            ->whereHas('roles', fn ($q) => $q->whereIn('name', ['Lawyer', 'FirmAdmin']))
+            ->with(['lawyer' => fn ($q) => $q->withCount('legalCases')])
+            ->get();
+
+        $stats = [
+            'total' => $roster->count(),
+            'active' => $roster->filter(fn (User $u) => $u->isActive())->count(),
+            'inactive' => $roster->filter(fn (User $u) => ! $u->isActive())->count(),
+            'cases' => $roster->sum(fn (User $u) => (int) ($u->lawyer?->legal_cases_count ?? 0)),
+        ];
+
         return view('firm-admin.lawyers.index', [
             'firm' => $firm,
             'lawyers' => $lawyers,
+            'stats' => $stats,
             'filters' => [
                 'q' => $search,
                 'status' => $status,

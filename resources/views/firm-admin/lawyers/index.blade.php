@@ -16,26 +16,57 @@
         @if ($canAddLawyer)
             <button type="button" class="ui-btn ui-btn-primary" @click="$dispatch('open-modal', 'add-lawyer')">
                 <x-ui.icon name="user-plus" class="h-4 w-4" />
-                Add Lawyer
+                Add
             </button>
         @endif
     </x-slot:actions>
 </x-legal.page-header>
 
-<form method="GET" action="{{ route('firm.lawyers.index') }}" class="mb-4 grid gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-navy-900/40 sm:grid-cols-4">
-    <div class="sm:col-span-2">
-        <input name="q" value="{{ $filters['q'] }}" type="search" placeholder="Search by name, email, or phone" class="ui-field w-full" onchange="this.form.submit()">
+<div class="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div class="firm-mini-stat">
+        <div class="firm-mini-stat-copy">
+            <div class="firm-mini-stat-label">Total</div>
+            <div class="firm-mini-stat-value">{{ $stats['total'] ?? 0 }}</div>
+        </div>
+        <div class="firm-mini-stat-icon is-blue"><x-ui.icon name="users" class="h-4 w-4" /></div>
     </div>
-    <div>
-        <select name="status" class="ui-field w-full" onchange="this.form.submit()">
+    <div class="firm-mini-stat">
+        <div class="firm-mini-stat-copy">
+            <div class="firm-mini-stat-label">Active</div>
+            <div class="firm-mini-stat-value">{{ $stats['active'] ?? 0 }}</div>
+        </div>
+        <div class="firm-mini-stat-icon is-green"><x-ui.icon name="check" class="h-4 w-4" /></div>
+    </div>
+    <div class="firm-mini-stat">
+        <div class="firm-mini-stat-copy">
+            <div class="firm-mini-stat-label">Inactive</div>
+            <div class="firm-mini-stat-value">{{ $stats['inactive'] ?? 0 }}</div>
+        </div>
+        <div class="firm-mini-stat-icon is-rose"><x-ui.icon name="person-off" class="h-4 w-4" /></div>
+    </div>
+    <div class="firm-mini-stat">
+        <div class="firm-mini-stat-copy">
+            <div class="firm-mini-stat-label">Cases</div>
+            <div class="firm-mini-stat-value">{{ $stats['cases'] ?? 0 }}</div>
+        </div>
+        <div class="firm-mini-stat-icon is-gold"><x-ui.icon name="scales" class="h-4 w-4" /></div>
+    </div>
+</div>
+
+<form method="GET" action="{{ route('firm.lawyers.index') }}" class="firm-admin-filters mb-4 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-white/10 dark:bg-navy-900/40 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="sm:col-span-2 min-w-0">
+        <input name="q" value="{{ $filters['q'] }}" type="search" placeholder="Search by name, email, or phone" class="ui-field w-full max-w-full" onchange="this.form.submit()">
+    </div>
+    <div class="min-w-0">
+        <select name="status" class="ui-field w-full max-w-full" onchange="this.form.submit()">
             <option value="">All statuses</option>
             <option value="active" @selected($filters['status'] === 'active')>Active</option>
             <option value="inactive" @selected($filters['status'] === 'inactive')>Inactive</option>
             <option value="suspended" @selected($filters['status'] === 'suspended')>Suspended</option>
         </select>
     </div>
-    <div>
-        <select name="sort" class="ui-field w-full" onchange="this.form.submit()">
+    <div class="min-w-0">
+        <select name="sort" class="ui-field w-full max-w-full" onchange="this.form.submit()">
             <option value="newest" @selected($filters['sort'] === 'newest')>Newest</option>
             <option value="oldest" @selected($filters['sort'] === 'oldest')>Oldest</option>
             <option value="name" @selected($filters['sort'] === 'name')>Name</option>
@@ -54,8 +85,8 @@
             @endif
         </div>
     @else
-        <div class="ui-table-wrap overflow-x-auto">
-            <table class="ui-table firm-lawyers-table table-as-cards w-full min-w-[860px] text-left text-sm">
+        <div class="ui-table-wrap max-w-full overflow-x-auto">
+            <table class="ui-table firm-lawyers-table table-as-cards w-full min-w-[1100px] text-left text-sm">
                 <thead>
                     <tr>
                         <th>Member</th>
@@ -82,7 +113,7 @@
                             <td data-label="Member">
                                 <div class="firm-lawyer-identity">
                                     <span class="firm-lawyer-avatar {{ $isFirmAdmin ? 'is-admin' : '' }}">{{ $initials }}</span>
-                                    <div class="min-w-0">
+                                    <div class="firm-lawyer-copy">
                                         <div class="firm-lawyer-name">{{ $member->name }}</div>
                                         @if ($member->lawyer?->title && ! $isFirmAdmin)
                                             <div class="firm-lawyer-meta">{{ $member->lawyer->title }}</div>

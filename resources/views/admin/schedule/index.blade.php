@@ -13,26 +13,26 @@
     ];
 @endphp
 
-<div x-data="appointmentCalendar(@js($calendarBoot))">
-    <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div class="d-flex align-items-center gap-2">
+<div class="cal-page min-w-0 max-w-full" x-data="appointmentCalendar(@js($calendarBoot))">
+    <div class="cal-page-header mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+        <div class="flex min-w-0 items-center gap-2">
             <div class="cal-title-icon">
                 <x-ui.icon name="calendar" class="h-5 w-5" />
             </div>
-            <div>
-                <h1 class="font-display text-3xl leading-tight">Calendar</h1>
+            <div class="min-w-0">
+                <h1 class="font-display text-2xl leading-tight sm:text-3xl">Calendar</h1>
                 <p class="mt-1 text-sm text-(--muted)">See scheduled appointments for every AI Lawyer counsel.</p>
             </div>
         </div>
-        <div class="cal-view-toggle" role="tablist" aria-label="Calendar view">
-            <button type="button" :class="view === 'day' && 'is-active'" @click="setView('day')">Day</button>
-            <button type="button" :class="view === 'week' && 'is-active'" @click="setView('week')">Week</button>
-            <button type="button" :class="view === 'month' && 'is-active'" @click="setView('month')">Month</button>
+        <div class="cal-view-toggle w-full sm:w-auto" role="tablist" aria-label="Calendar view">
+            <button type="button" class="flex-1 sm:flex-none" :class="view === 'day' && 'is-active'" @click="setView('day')">Day</button>
+            <button type="button" class="flex-1 sm:flex-none" :class="view === 'week' && 'is-active'" @click="setView('week')">Week</button>
+            <button type="button" class="flex-1 sm:flex-none" :class="view === 'month' && 'is-active'" @click="setView('month')">Month</button>
         </div>
     </div>
 
     <div class="cal-toolbar-bar mb-4">
-        <div class="cal-range">
+        <div class="cal-range w-full min-w-0 sm:w-auto">
             <button type="button" class="cal-nav-btn" @click="shift(-1)" aria-label="Previous">
                 <x-ui.icon name="chevron-left" />
             </button>
@@ -42,27 +42,29 @@
             </button>
         </div>
 
-        <div class="cal-filters">
-            <select class="cal-filter" x-model="serviceId">
+        <div class="cal-filters w-full min-w-0 sm:w-auto {{ !empty($hideLawyerFilter) ? 'cal-filters--service-only' : '' }}">
+            <select class="cal-filter" x-model="serviceId" aria-label="Filter by service">
                 <option value="">All services</option>
                 <template x-for="service in services" :key="service.id">
                     <option :value="service.id" x-text="service.name"></option>
                 </template>
             </select>
-            <select class="cal-filter" x-model="lawyerId">
-                <option value="">All lawyers</option>
-                <template x-for="lawyer in lawyers" :key="lawyer.id">
-                    <option :value="lawyer.id" x-text="lawyer.name"></option>
-                </template>
-            </select>
+            @unless(!empty($hideLawyerFilter))
+                <select class="cal-filter" x-model="lawyerId" aria-label="Filter by lawyer">
+                    <option value="">All lawyers</option>
+                    <template x-for="lawyer in lawyers" :key="lawyer.id">
+                        <option :value="lawyer.id" x-text="lawyer.name"></option>
+                    </template>
+                </select>
+            @endunless
             <label class="cal-date-btn" title="Jump to date">
                 <x-ui.icon name="calendar" />
-                <input type="date" x-model="date" @change="syncCursor()">
+                <input type="date" x-model="date" @change="syncCursor()" aria-label="Jump to date">
             </label>
         </div>
     </div>
 
-    <x-legal.card>
+    <x-legal.card class="cal-board-card min-w-0 overflow-hidden">
 
         <div x-show="view === 'week'" x-cloak>
             <div class="cal-week-board">
@@ -94,27 +96,29 @@
         </div>
 
         <div x-show="view === 'month'" x-cloak>
-            <div class="cal-weekdays">
-                <template x-for="day in weekdays" :key="day">
-                    <div class="cal-weekday" x-text="day"></div>
-                </template>
-            </div>
-            <div class="cal-month-grid">
-                <template x-for="cell in monthCells" :key="cell.key">
-                    <div class="cal-day-cell" :class="{ 'is-muted': !cell.inMonth, 'is-today': cell.isToday }">
-                        <div class="cal-day-num" x-text="cell.day"></div>
-                        <div class="cal-events">
-                            <template x-for="event in cell.events.slice(0, 3)" :key="event.id">
-                                <button type="button" class="cal-chip is-compact" :class="'is-' + event.tone" @click="selected = event">
-                                    <span class="cal-chip-dot"></span>
-                                    <span class="cal-chip-time" x-text="event.time"></span>
-                                    <span class="cal-chip-service" x-text="event.service || event.title"></span>
-                                </button>
-                            </template>
-                            <div class="cal-more" x-show="cell.events.length > 3" x-text="'+' + (cell.events.length - 3) + ' more'"></div>
+            <div class="cal-month-scroll">
+                <div class="cal-weekdays">
+                    <template x-for="day in weekdays" :key="day">
+                        <div class="cal-weekday" x-text="day"></div>
+                    </template>
+                </div>
+                <div class="cal-month-grid">
+                    <template x-for="cell in monthCells" :key="cell.key">
+                        <div class="cal-day-cell" :class="{ 'is-muted': !cell.inMonth, 'is-today': cell.isToday }">
+                            <div class="cal-day-num" x-text="cell.day"></div>
+                            <div class="cal-events">
+                                <template x-for="event in cell.events.slice(0, 3)" :key="event.id">
+                                    <button type="button" class="cal-chip is-compact" :class="'is-' + event.tone" @click="selected = event">
+                                        <span class="cal-chip-dot"></span>
+                                        <span class="cal-chip-time" x-text="event.time"></span>
+                                        <span class="cal-chip-service" x-text="event.service || event.title"></span>
+                                    </button>
+                                </template>
+                                <div class="cal-more" x-show="cell.events.length > 3" x-text="'+' + (cell.events.length - 3) + ' more'"></div>
+                            </div>
                         </div>
-                    </div>
-                </template>
+                    </template>
+                </div>
             </div>
         </div>
 
@@ -123,15 +127,15 @@
                 <template x-for="event in dayEvents" :key="event.id">
                     <button type="button" class="cal-day-row" @click="selected = event">
                         <div class="cal-day-time" x-text="event.time"></div>
-                        <div class="flex-grow-1 text-start">
-                            <div class="fw-semibold" x-text="event.service || event.title"></div>
-                            <div class="small ui-muted">
+                        <div class="cal-day-row-body min-w-0 flex-1 text-start">
+                            <div class="fw-semibold truncate" x-text="event.service || event.title"></div>
+                            <div class="small ui-muted truncate">
                                 <span x-text="event.title"></span>
                                 ·
                                 <span x-text="event.lawyer || 'Lawyer TBD'"></span>
                             </div>
                         </div>
-                        <span class="cal-status" x-text="event.status_label || event.status"></span>
+                        <span class="cal-status shrink-0" x-text="event.status_label || event.status"></span>
                     </button>
                 </template>
                 <div class="cal-board-empty py-5" x-show="dayEvents.length === 0">
@@ -142,22 +146,22 @@
         </div>
 
         <div x-show="selected" x-cloak class="cal-detail mt-3">
-            <div class="d-flex justify-content-between align-items-start gap-2">
-                <div class="flex-grow-1 min-w-0">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div class="min-w-0 flex-1">
                     <div class="studio-kicker">Appointment</div>
-                    <div class="fw-bold text-lg" x-text="selected?.title"></div>
+                    <div class="fw-bold text-lg break-words" x-text="selected?.title"></div>
                     <div class="small ui-muted mt-1">
                         <span x-text="selected?.date"></span>
                         ·
                         <span x-text="selected?.time"></span>
                     </div>
-                    <div class="small mt-2">
+                    <div class="small mt-2 space-y-1">
                         <div><strong>Service:</strong> <span x-text="selected?.service || '—'"></span></div>
                         <div><strong>Lawyer:</strong> <span x-text="selected?.lawyer || '—'"></span></div>
                         <div><strong>Status:</strong> <span x-text="selected?.status_label || selected?.status || '—'"></span></div>
                     </div>
                 </div>
-                <button type="button" class="cal-detail-close" @click="selected = null" aria-label="Close">Close</button>
+                <button type="button" class="cal-detail-close w-full sm:w-auto" @click="selected = null" aria-label="Close">Close</button>
             </div>
         </div>
     </x-legal.card>

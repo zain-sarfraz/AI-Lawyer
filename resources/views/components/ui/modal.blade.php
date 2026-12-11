@@ -56,7 +56,7 @@
         x-transition:leave="ease-in duration-150"
         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
         x-transition:leave-end="opacity-0 translate-y-3 scale-95"
-        class="ui-modal-panel relative flex w-full max-w-[100vw] {{ $maxWidthClass }} max-h-[min(92vh,46rem)] flex-col overflow-hidden rounded-t-2xl border border-(--line) bg-(--surface) shadow-2xl sm:max-w-full sm:rounded-2xl"
+        class="ui-modal-panel relative mx-auto flex w-full {{ $maxWidthClass }} max-h-[min(92vh,46rem)] flex-col overflow-hidden rounded-t-2xl border border-(--line) bg-(--surface) shadow-2xl sm:rounded-2xl"
         @click.stop
     >
         <div class="flex shrink-0 items-start justify-between gap-3 border-b border-(--line) px-5 py-4">

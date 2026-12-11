@@ -860,6 +860,17 @@
             background: transparent;
             border: 0;
             border-radius: 0;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .sa-filter-bar > .sa-select-pill {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
         }
 
         .sa-filter-bar .sa-search-wrap {
@@ -887,26 +898,49 @@
 
         .sa-filter-bar .sa-date-group {
             display: flex;
-            justify-content: space-between;
-            padding: 0 14px;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: center;
+            gap: 2px;
+            height: auto !important;
+            min-height: 48px;
+            padding: 8px 14px;
+            box-sizing: border-box;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .sa-filter-bar .sa-date-group > span {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #64748B;
+            line-height: 1.2;
         }
 
         .sa-filter-bar .sa-date-input {
             font-size: 14px;
-            flex: 1;
-            text-align: right;
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            text-align: left;
+            box-sizing: border-box;
         }
 
         .sa-filter-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr;
             gap: 10px;
             width: 100%;
+            min-width: 0;
         }
 
         .sa-filter-grid .sa-select-pill,
         .sa-filter-grid .sa-date-group {
             width: 100%;
+            max-width: 100%;
+            min-width: 0;
         }
 
         .sa-apply-btn {
@@ -923,6 +957,107 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        /* Appointment cards — fit narrow phones without clipping */
+        .sa-ax {
+            padding: 14px;
+            border-radius: 22px;
+            gap: 12px;
+            max-width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .sa-ax-h {
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .sa-ax-av {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 14px;
+        }
+
+        .sa-ax-m {
+            flex: 1 1 calc(100% - 120px);
+            min-width: 0;
+        }
+
+        .sa-ax-m b,
+        .sa-ax-m span {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: unset;
+            word-break: break-word;
+        }
+
+        .sa-ax-m b { font-size: 16px; }
+        .sa-ax-m span { font-size: 12.5px; }
+
+        .sa-ax-status {
+            margin-left: auto;
+            max-width: 100%;
+            font-size: 11px;
+            padding: 5px 10px;
+        }
+
+        .sa-ax-tag {
+            max-width: 100%;
+            white-space: normal;
+            padding: 6px 10px;
+        }
+
+        .sa-ax-tag span {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: unset;
+            word-break: break-word;
+        }
+
+        .sa-ax-meta span {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: unset;
+            word-break: break-word;
+        }
+
+        .sa-ax-k {
+            grid-template-columns: 1fr;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 14px;
+        }
+
+        .sa-ax-k > div {
+            padding: 0;
+            align-items: center;
+        }
+
+        .sa-ax-k > div + div {
+            border-left: 0;
+            border-top: 1px solid rgba(15, 118, 110, 0.18);
+            padding-top: 12px;
+        }
+
+        .sa-ax-k .date {
+            font-size: 14px;
+        }
+
+        .sa-ax-k .fee {
+            font-size: 18px;
+            overflow: visible;
+            word-break: break-word;
+        }
+
+        .sa-ax-acts button {
+            height: 46px;
+            font-size: 14px;
+            padding: 0 14px;
         }
 
         .sa-pagination-bar {
@@ -958,17 +1093,6 @@
             <div class="sa-appts-subtitle">View consultations and AI-booked appointments across all firms and solo lawyers.</div>
         </div>
 
-        <div class="sa-appts-top-actions">
-            <button type="button" class="sa-notif-btn" aria-label="Notifications">
-                <svg style="width: 19px; height: 19px; color: #475569;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                </svg>
-                <span class="sa-notif-dot"></span>
-            </button>
-
-            @include('superadmin.partials.user-header-menu')
-        </div>
     </div>
 
     <!-- 4 Metric KPI Cards -->

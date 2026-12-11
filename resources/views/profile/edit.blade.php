@@ -58,10 +58,18 @@
         </x-legal.card>
     </div>
 
-    <div class="lg:col-span-4">
+    <div class="space-y-4 lg:col-span-4">
         <x-legal.card>
             @include('profile.partials.update-password-form')
         </x-legal.card>
+
+        @if (Route::has('billing'))
+            <x-legal.card>
+                <h2 class="crm-panel-title">Subscription & Billing</h2>
+                <p class="ui-muted small mb-3">View your plan, renew, or change billing through Stripe.</p>
+                <a href="{{ route('billing') }}" class="ui-btn ui-btn-primary">Open billing</a>
+            </x-legal.card>
+        @endif
     </div>
 </div>
 @endsection

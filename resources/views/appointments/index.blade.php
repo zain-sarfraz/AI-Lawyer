@@ -1,23 +1,23 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="mb-5 flex flex-wrap items-end justify-between gap-3">
-    <div class="d-flex align-items-center gap-2">
-        <div class="cal-title-icon">
+<div class="mb-5 flex flex-wrap items-end justify-between gap-3 workspace-page-header">
+    <div class="d-flex align-items-center gap-2 min-w-0 flex-1">
+        <div class="cal-title-icon flex-shrink-0">
             <x-ui.icon name="calendar-check" class="h-5 w-5" />
         </div>
-        <div>
+        <div class="min-w-0">
             <h1 class="font-display page-h1 text-3xl leading-tight">Appointments</h1>
             <p class="mt-1 text-sm text-(--muted)">Verified consultations across the AI Lawyer calendar.</p>
         </div>
     </div>
     @can('appointments.manage')
-        <button type="button" class="ui-btn ui-btn-primary" @click="$dispatch('open-modal', 'create-appointment')">Book appointment</button>
+        <button type="button" class="ui-btn ui-btn-primary workspace-header-btn" @click="$dispatch('open-modal', 'create-appointment')">Book appointment</button>
     @endcan
 </div>
 
-<form method="GET" action="{{ route('appointments.index') }}" class="mb-4 flex flex-wrap items-end gap-3">
-    <div>
+<form method="GET" action="{{ route('appointments.index') }}" class="mb-4 flex flex-wrap items-end gap-3 workspace-filter-bar">
+    <div class="workspace-filter-field">
         <label class="ui-label">Status</label>
         <select name="status" class="ui-field" onchange="this.form.submit()">
             <option value="active" @selected(($statusFilter ?? 'active') === 'active')>Active only</option>

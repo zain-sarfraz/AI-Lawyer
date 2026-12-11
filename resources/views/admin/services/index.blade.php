@@ -9,7 +9,7 @@
 
 <x-legal.card>
     <div class="ui-table-wrap">
-        <table class="ui-table">
+        <table class="ui-table table-as-cards">
             <thead>
                 <tr>
                     <th>Service</th>
@@ -23,22 +23,22 @@
             <tbody>
             @forelse($services as $service)
                 <tr>
-                    <td>
+                    <td data-label="Service">
                         <div class="fw-semibold">{{ $service->name }}</div>
                     </td>
-                    <td>{{ $service->currency }} {{ number_format((float) $service->price, 2) }}</td>
-                    <td>{{ $service->duration_minutes }} min</td>
-                    <td>
+                    <td data-label="Price">{{ $service->currency }} {{ number_format((float) $service->price, 2) }}</td>
+                    <td data-label="Duration">{{ $service->duration_minutes }} min</td>
+                    <td data-label="AI">
                         <x-legal.badge :tone="$service->ai_enabled ? 'brass' : 'soft'">
                             {{ $service->ai_enabled ? 'Visible' : 'Hidden' }}
                         </x-legal.badge>
                     </td>
-                    <td>
+                    <td data-label="Booking">
                         <x-legal.badge :tone="$service->booking_enabled ? 'navy' : 'soft'">
                             {{ $service->booking_enabled ? 'Enabled' : 'Disabled' }}
                         </x-legal.badge>
                     </td>
-                    <td class="text-end">
+                    <td data-label="Actions" class="text-end">
                         <div class="table-icon-actions">
                             <button
                                 type="button"

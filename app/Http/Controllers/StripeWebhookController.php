@@ -104,7 +104,9 @@ class StripeWebhookController extends Controller
             }
         }
 
-        DB::transaction(function () use ($userId, $firmId, $plan, $interval, $customerId, $subscriptionId, $sessionId, $currentPeriodEnd) {
+        $isRenewal = ((string) ($metadata['renewal'] ?? '0')) === '1';
+
+        DB::transaction(function () use ($userId, $firmId, $plan, $interval, $customerId, $subscriptionId, $sessionId, $currentPeriodEnd, $isRenewal) {
             // Find user by ID or by customer ID
             $user = null;
             if ($userId) {
@@ -140,7 +142,7 @@ class StripeWebhookController extends Controller
                     $firm->billing_interval = $interval;
                     $firm->stripe_customer_id = $customerId;
                     $firm->stripe_subscription_id = $subscriptionId;
-                    $firm->subscribed_at = now();
+                    $firm->subscribed_at = $isRenewal ? ($firm->subscribed_at ?? now()) : now();
                     $firm->save();
 
                     // Ensure firm admin lawyer profile exists
@@ -166,17 +168,19 @@ class StripeWebhookController extends Controller
                 ]
             );
 
-            // Send Welcome Email if mail system is configured
-            try {
-                $summary = $this->plans->checkoutSummary($plan, $interval);
-                Mail::to($user->email)->send(new SubscriptionWelcomeMail(
-                    $user,
-                    $summary['name'],
-                    $interval,
-                    $summary['amount_label']
-                ));
-            } catch (Throwable $e) {
-                Log::info("Welcome email not dispatched (mail driver or transport): {$e->getMessage()}");
+            // Welcome mail for new signups only (skip renewals)
+            if (! $isRenewal) {
+                try {
+                    $summary = $this->plans->checkoutSummary($plan, $interval);
+                    Mail::to($user->email)->send(new SubscriptionWelcomeMail(
+                        $user,
+                        $summary['name'],
+                        $interval,
+                        $summary['amount_label']
+                    ));
+                } catch (Throwable $e) {
+                    Log::info("Welcome email not dispatched (mail driver or transport): {$e->getMessage()}");
+                }
             }
         });
     }

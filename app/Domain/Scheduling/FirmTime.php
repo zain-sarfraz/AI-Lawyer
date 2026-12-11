@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Scheduling;
 
+use App\Domain\Firm\FirmContext;
 use App\Models\Firm;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
@@ -16,9 +17,19 @@ class FirmTime
 {
     public function timezone(?Firm $firm = null): string
     {
-        $firm ??= Firm::current();
+        if ($firm !== null) {
+            return $firm->resolvedTimezone();
+        }
 
-        return $firm->resolvedTimezone();
+        $firmId = app(FirmContext::class)->id();
+        if ($firmId !== null) {
+            $resolved = Firm::query()->find($firmId);
+            if ($resolved) {
+                return $resolved->resolvedTimezone();
+            }
+        }
+
+        return Firm::DEFAULT_TIMEZONE;
     }
 
     public function now(?Firm $firm = null): Carbon

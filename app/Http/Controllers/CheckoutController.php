@@ -286,13 +286,19 @@ class CheckoutController extends Controller
                 $request->session()->regenerate();
             }
 
+            $dashboardUrl = $request->boolean('renewed')
+                ? route('billing', ['renewed' => 1])
+                : route($subscription->user?->homeRoute() ?? 'dashboard');
+
             return view('checkout.success', [
                 'status' => 'confirmed',
-                'message' => 'Payment successful! Your account is active.',
+                'message' => $request->boolean('renewed')
+                    ? 'Payment successful! Your subscription has been renewed.'
+                    : 'Payment successful! Your account is active.',
                 'sessionId' => $sessionId,
                 'subscription' => $subscription,
                 'summary' => $summary,
-                'dashboardUrl' => route($subscription->user?->homeRoute() ?? 'dashboard'),
+                'dashboardUrl' => $dashboardUrl,
             ]);
         }
 
@@ -303,7 +309,9 @@ class CheckoutController extends Controller
             'sessionId' => $sessionId,
             'subscription' => $subscription,
             'summary' => $summary,
-            'dashboardUrl' => route($subscription->user?->homeRoute() ?? 'dashboard'),
+            'dashboardUrl' => $request->boolean('renewed')
+                ? route('billing', ['renewed' => 1])
+                : route($subscription->user?->homeRoute() ?? 'dashboard'),
         ]);
     }
 
@@ -372,6 +380,10 @@ class CheckoutController extends Controller
         if ($firm) {
             $firm->status = 'active';
             $firm->subscription_status = 'active';
+            $firm->plan = $subscription->plan ?: $firm->plan;
+            $firm->billing_interval = $subscription->interval ?: $firm->billing_interval;
+            $firm->stripe_customer_id = $subscription->stripe_customer_id ?: $firm->stripe_customer_id;
+            $firm->stripe_subscription_id = $subscription->stripe_subscription_id ?: $firm->stripe_subscription_id;
             $firm->subscribed_at = $firm->subscribed_at ?? now();
             $firm->save();
         }
